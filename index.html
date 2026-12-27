@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B1D70">
+<title>틈만나면 초등부 진행기</title>
+<script>
+(function(){
+  function applyWide(){
+    try{
+      var mq = window.matchMedia('(min-width: 720px)');
+      if(mq.matches) document.documentElement.setAttribute('data-wide','');
+      else document.documentElement.removeAttribute('data-wide');
+    }catch(e){}
+  }
+  applyWide();
+  try{ window.matchMedia('(min-width: 720px)').addEventListener('change', applyWide); }
+  catch(e){ try{ window.matchMedia('(min-width: 720px)').addListener(applyWide); }catch(e2){} }
+})();
+</script>
+<style>
+/* =====================================================================
+   《틈만나면》 초등부 진행기 — 화면의 컨셉 (own-look)
+
+   후보 3가지 (재료와 색이 서로 다른 것들):
+   1) TV 연예대상 게임쇼 스튜디오 세트 — 따뜻한 스튜디오 조명 크림 바탕,
+      무대 위 사인보드(굵은 잉크 테두리 + 아래로 딱딱한 그림자), 마퀴 전구 점줄,
+      에메랄드 GO · 앰버골드 STOP · 코랄 레드 FAIL.
+   2) 어린이날 축제 부스의 룰렛 종이판 — 모둠 색 종이, 매직펜, 스티커.
+   3) 오락실 게임기 전광판 — 검은 유리, 네온 픽셀.
+
+   선택: 1) TV 게임쇼 스튜디오 세트.
+      화면 전체가 조명 켜진 세트장이다. 바탕은 스튜디오 크림(#FFF1D6)에 무대 조명 두 줄,
+      카드는 무대 사인보드처럼 아이보리(#FFFDF7) · 짙은 자주-검정 잉크(#231942) 3px 테두리 ·
+      아래로 5~7px 딱딱한 그림자. 상단 띠는 자주빛 커튼(#3B1D70 → #7A37B5) 아래 전구 점줄,
+      제목은 Jua(크림·골드), 숫자는 Barlow Condensed, 행동 버튼 글씨는 Black Han Sans,
+      읽는 글은 Pretendard.
+      GO=에메랄드(#0A7B55, 흰 글씨) · STOP=앰버골드(#FFC43D, 잉크 글씨) ·
+      FAIL/RESET=코랄(#D93B3B, 흰 글씨).
+      조 색: 1조 파랑 · 2조 라즈베리 · 3조 보라 · 4조 청록.
+      어두운 모드에서는 같은 세트의 조명을 내린 밤 무대: 자주-검정 바탕에 사인보드만 불을 받는다.
+   ===================================================================== */
+
+:root{
+  --f-read:'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --f-jua:'Jua','Pretendard',sans-serif;
+  --f-black:'Black Han Sans','Jua',sans-serif;
+  --f-num:'Barlow Condensed','Pretendard',sans-serif;
+
+  --bg:#FFF1D6;
+  --glow-1:rgba(255,196,61,.55);
+  --glow-2:rgba(47,191,143,.22);
+  --card:#FFFDF7;
+  --card-2:#FFF6E4;
+  --ink:#231942;
+  --on-ink:#FFF6E2;
+  --ink-2:#4A3F68;
+  --ink-3:#5E537F;
+  --edge:#231942;
+  --shadow:#231942;
+  --line:#E3D4B8;
+
+  --go:#0A7B55;
+  --go-strong:#06553A;
+  --go-text:#075C3F;
+  --go-soft:#D5F3E5;
+
+  --stop:#FFC43D;
+  --stop-strong:#D89B00;
+  --stop-ink:#2A1C00;
+  --stop-text:#5A3D00;
+  --stop-soft:#FFF0C4;
+
+  --fail:#D93B3B;
+  --fail-strong:#9E2424;
+  --fail-text:#9E2323;
+  --fail-soft:#FFDEDA;
+
+  --lamp-off:#E4D8C2;
+  --lamp-on-num:#3A2700;
+
+  --t1:#1D4ED8; --t1s:#DCE6FF; --t1t:#1B3FB8;
+  --t2:#BE185D; --t2s:#FFDFEC; --t2t:#A11350;
+  --t3:#6D28D9; --t3s:#ECE3FF; --t3t:#5B21B6;
+  --t4:#0F766E; --t4s:#D2F1EC; --t4t:#0B5F59;
+
+  --tab-h:64px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171030;
+    --glow-1:rgba(255,196,61,.12);
+    --glow-2:rgba(47,191,143,.10);
+    --card:#272049;
+    --card-2:#31285A;
+    --ink:#FFF7E6;
+    --on-ink:#1B1335;
+    --ink-2:#D9CFF2;
+    --ink-3:#B7ACD9;
+    --edge:#0B0718;
+    --shadow:#05030D;
+    --line:#4A3D7A;
+
+    --go-strong:#031F16;
+    --go-text:#8FF0C8;
+    --go-soft:#0E3A2C;
+
+    --stop-strong:#6B4A00;
+    --stop-text:#FFE08A;
+    --stop-soft:#453710;
+
+    --fail:#D93B3B;
+    --fail-strong:#5E1414;
+    --fail-text:#FFB4AE;
+    --fail-soft:#421A1A;
+
+    --lamp-off:#3E3466;
+    --lamp-on-num:#3A2700;
+
+    --t1:#2F5FE0; --t1s:#1B2B63; --t1t:#A9C1FF;
+    --t2:#C21D63; --t2s:#4E1838; --t2t:#FF9CC4;
+    --t3:#7430E0; --t3s:#33206A; --t3t:#C9B2FF;
+    --t4:#0F7C74; --t4s:#0E3A38; --t4t:#7FE0D5;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:var(--f-read);
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(700px 320px at 50% -100px, var(--glow-1), transparent 70%),
+    radial-gradient(560px 300px at 108% 112%, var(--glow-2), transparent 70%);
+  padding-bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stop-strong);outline-offset:2px;border-radius:8px}
+[hidden]{display:none !important}
+p,h1,h2,h3,ol,ul{margin:0;padding:0}
+
+/* ============ 마스트헤드 (마퀴) ============ */
+.mast{position:relative;background:linear-gradient(135deg,#35186A 0%,#5A2A9A 55%,#7A37B5 100%);color:#FFF6E2;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(420px 150px at 12% -30%,rgba(255,214,107,.42),transparent 70%),
+    radial-gradient(360px 140px at 92% 130%,rgba(47,191,143,.28),transparent 70%);
+}
+.mast::after{content:"";display:block;position:relative;height:12px;background:
+  radial-gradient(circle at 11px 6px,#FFD66B 3.6px,rgba(255,214,107,.3) 4.2px,transparent 4.8px) 0 0/22px 12px repeat-x,
+  #221043;}
+.mast-in{position:relative;max-width:1180px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+.mast-ttl{min-width:0;flex:1}
+.mast-ttl h1{font-family:var(--f-jua);font-weight:400;font-size:clamp(19px,5.4vw,27px);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 0 1px}
+.mast-ttl h1 .show{color:#FFD66B}
+.mast-ttl p{margin-top:2px;font-size:11.5px;font-weight:600;color:#E7DBFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sound-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;border:2px solid rgba(255,246,226,.55);background:rgba(255,255,255,.12);color:#FFF6E2;font-weight:800;font-size:12.5px;letter-spacing:.01em}
+.sound-btn.is-on{background:#FFC43D;border-color:#FFE08A;color:#2A1C00}
+
+/* ============ 공통 ============ */
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:12px 14px 0}
+.view{display:none}
+.view.active{display:block;animation:viewIn .18s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .view.active,.stage-card.shake,.result.jackpot,.result.jackpot *{animation:none !important}
+}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--shadow);padding:14px}
+.card h2{font-family:var(--f-jua);font-weight:400;font-size:19px;line-height:1.25}
+.h2sub{font-family:var(--f-read);font-size:11.5px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.hint{font-size:12px;line-height:1.5;color:var(--ink-2);font-weight:600;margin-top:8px}
+.t1{--tc:var(--t1);--tcs:var(--t1s);--tct:var(--t1t)}
+.t2{--tc:var(--t2);--tcs:var(--t2s);--tct:var(--t2t)}
+.t3{--tc:var(--t3);--tcs:var(--t3s);--tct:var(--t3t)}
+.t4{--tc:var(--t4);--tcs:var(--t4s);--tct:var(--t4t)}
+
+/* ============ LIVE: 조 스트립 ============ */
+.strip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 6px}
+.strip-title{font-family:var(--f-jua);font-size:15px;color:var(--ink)}
+.strip-title small{font-family:var(--f-read);font-size:11px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.mini-btn{flex:none;min-height:44px;padding:0 13px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:12.5px;box-shadow:0 3px 0 rgba(35,25,66,.14)}
+.mini-btn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--edge);box-shadow:0 3px 0 var(--shadow)}
+
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.team{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:center;min-width:0;min-height:92px;padding:0 0 7px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);overflow:hidden;transition:transform .12s,box-shadow .12s,border-color .12s}
+.team-band{display:block;padding:7px 4px 5px;font-family:var(--f-jua);font-size:15px;line-height:1.15;background:var(--tcs);color:var(--tct);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-score{display:block;font-family:var(--f-num);font-weight:800;font-size:33px;line-height:1;margin-top:5px;letter-spacing:.01em}
+.team-score small{font-family:var(--f-read);font-size:11px;font-weight:700;margin-left:1px;color:var(--ink-2)}
+.team-sub{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:2px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team.is-active{border-color:var(--edge);box-shadow:0 6px 0 var(--shadow);transform:translateY(-2px)}
+.team.is-active .team-band{background:var(--tc);color:#fff;font-size:17px;padding:8px 4px 6px}
+.team.is-active .team-sub{color:var(--ink-2)}
+.team:active{transform:translateY(1px) scale(.985)}
+.team-input{width:100%;min-height:44px;padding:6px 3px;border:0;border-bottom:2px solid var(--tc);background:var(--tcs);color:var(--tct);font-family:var(--f-jua);font-size:16px;text-align:center;outline:none;border-radius:0}
+.team.is-active .team-input{background:var(--tc);color:#fff;border-bottom-color:rgba(255,255,255,.6);caret-color:#fff}
+.team-input::placeholder{color:inherit;opacity:.5}
+
+/* ============ LIVE: 게임 칩 ============ */
+.chips-wrap{min-width:0;margin-top:10px}
+.chips{position:relative;display:flex;gap:7px;overflow-x:auto;padding:2px 2px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 13px 0 7px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap;transition:transform .1s,box-shadow .1s}
+.chip:active{transform:scale(.96)}
+.chip-l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card-2);border:1.5px solid var(--line);font-family:var(--f-num);font-weight:800;font-size:19px;line-height:1;color:var(--ink)}
+.chip.is-active{background:var(--ink);border-color:var(--edge);color:var(--on-ink);box-shadow:0 4px 0 var(--shadow)}
+.chip.is-active .chip-l{background:var(--stop);border-color:transparent;color:var(--stop-ink)}
+.chip.is-won:not(.is-active){border-color:var(--go);background:var(--go-soft);color:var(--go-text)}
+.chip.is-won:not(.is-active) .chip-l{border-color:var(--go);color:var(--go-text);background:var(--card)}
+.chip-st{display:inline-grid;place-items:center;font-weight:800;font-size:12px;line-height:1}
+.chip-st.ok{color:var(--go-text)}
+.chip-st.bad{color:var(--fail-text)}
+.chip.is-active .chip-st.ok,.chip.is-active .chip-st.bad{color:var(--on-ink)}
+.chip-st.play{width:8px;height:8px;border-radius:50%;background:var(--stop-strong);box-shadow:0 0 0 2px var(--stop-soft)}
+
+/* ============ LIVE: 배치 ============ */
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.side-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* ============ LIVE: 무대 카드 ============ */
+.stage-card{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:24px;box-shadow:0 7px 0 var(--shadow);padding:14px 13px 12px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.stage-card[data-st="pending"]{border-color:var(--go);box-shadow:0 7px 0 var(--go-strong)}
+.stage-card[data-st="won"]{border-color:var(--go);box-shadow:0 7px 0 var(--go-strong)}
+.stage-card[data-st="won"][data-won="3"]{border-color:var(--stop-strong);box-shadow:0 7px 0 #8A6200}
+.stage-card[data-st="busted"]{border-color:var(--fail);box-shadow:0 7px 0 var(--fail-strong)}
+.stage-card.shake{animation:shakeX .7s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shakeX{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px) rotate(-.5deg)}30%{transform:translateX(7px) rotate(.4deg)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}90%{transform:translateX(2px)}}
+
+.sc-grid{display:block}
+.sc-a,.sc-b{display:block}
+.sc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sc-id{display:flex;align-items:center;gap:10px;min-width:0}
+.sc-letter{flex:none;width:46px;height:46px;border-radius:14px;background:var(--tc);color:#fff;display:grid;place-items:center;font-family:var(--f-num);font-weight:800;font-size:29px;line-height:1;border:2px solid var(--edge);box-shadow:0 3px 0 var(--shadow)}
+.sc-ttl{min-width:0}
+.sc-ttl h2{font-family:var(--f-jua);font-weight:400;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.who{font-family:var(--f-jua);padding:1px 9px 2px;border-radius:999px;background:var(--tc);color:#fff;font-size:12px;line-height:1.3}
+.note{padding:1px 8px 2px;border-radius:999px;background:var(--card-2);border:1.5px solid var(--line);font-size:11px;color:var(--ink-2)}
+.clip{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--edge);background:var(--stop-soft);box-shadow:0 3px 0 var(--edge);font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.clip[hidden]{display:none}
+.clip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+
+.clip-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 10px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.clip-bar-lbl{font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.25}
+.clip-bar-lbl strong{display:block;font-family:var(--f-jua);font-weight:400;font-size:14px;color:var(--ink)}
+
+.prep-box{margin-top:10px;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card-2);display:flex;flex-direction:column;gap:8px}
+.prep-row{display:flex;flex-direction:column;gap:2px}
+.prep-k{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.02em}
+.prep-v{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all}
+.prep-list{margin:2px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.4;word-break:keep-all}
+
+.area-guides{grid-column:1 / -1}
+.guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+html[data-wide] .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-card{border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card-2);display:flex;flex-direction:column;gap:6px}
+.guide-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guide-ttl{font-family:var(--f-jua);font-weight:400;font-size:16px;color:var(--ink);line-height:1.2}
+.guide-ttl small{font-family:var(--f-sans);font-size:11px;font-weight:700;color:var(--ink-2);margin-left:4px}
+.guide-clip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:12px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.guide-clip:active{transform:scale(.97)}
+.guide-sec{font-size:12px;font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all}
+.guide-sec b{color:var(--ink-2);font-weight:800;margin-right:4px}
+.guide-stages{font-size:11.5px;font-weight:700;color:var(--go-ink);line-height:1.4;word-break:keep-all}
+
+.ladder{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.ladder li{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card-2);color:var(--ink-3);line-height:1.05}
+.lad-go{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-num);font-weight:800;font-size:21px;letter-spacing:.02em}
+.lad-go i{font-style:normal;font-family:var(--f-read);font-weight:900;font-size:12px}
+.lad-pt{font-size:12px;font-weight:800}
+.ladder li.is-pass{background:var(--go-soft);border-color:var(--go);color:var(--go-text)}
+.ladder li.is-now{background:var(--ink);border-color:var(--edge);color:var(--on-ink);box-shadow:0 3px 0 var(--shadow);transform:translateY(-1px)}
+.ladder li.is-win{background:var(--stop);border-color:var(--stop-strong);color:var(--stop-ink);box-shadow:0 3px 0 var(--stop-strong)}
+.ladder li.is-fail{background:var(--fail-soft);border-color:var(--fail);color:var(--fail-text)}
+
+.banner{margin-top:10px;border-radius:16px;padding:10px 12px 10px;background:var(--card-2);border:2px dashed var(--line)}
+.b-tag{display:inline-block;font-family:var(--f-jua);font-size:13px;line-height:1.3;padding:3px 10px 4px;border-radius:999px;background:var(--ink);color:var(--on-ink)}
+.b-text{font-family:var(--f-jua);font-size:19px;line-height:1.28;margin-top:6px;color:var(--ink)}
+.b-sub{font-size:12px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.stage-card[data-st="pending"] .banner{background:var(--go-soft);border:2px solid var(--go)}
+.stage-card[data-st="pending"] .b-tag{background:var(--go);color:#fff}
+.stage-card[data-st="pending"] .b-sub{color:var(--go-text)}
+.stage-card[data-st="won"] .banner{background:var(--go-soft);border:2px solid var(--go)}
+.stage-card[data-st="won"] .b-tag{background:var(--go);color:#fff}
+.stage-card[data-st="won"] .b-sub{color:var(--go-text)}
+.stage-card[data-st="won"][data-won="3"] .banner{background:var(--stop-soft);border-color:var(--stop-strong)}
+.stage-card[data-st="won"][data-won="3"] .b-tag{background:var(--stop);color:var(--stop-ink)}
+.stage-card[data-st="won"][data-won="3"] .b-sub{color:var(--stop-text)}
+.stage-card[data-st="busted"] .banner{background:var(--fail-soft);border:2px solid var(--fail)}
+.stage-card[data-st="busted"] .b-tag{background:var(--fail);color:#fff}
+.stage-card[data-st="busted"] .b-text{color:var(--fail-text)}
+.stage-card[data-st="busted"] .b-sub{color:var(--fail-text)}
+
+.att{margin-top:10px;background:var(--card-2);border:2px solid var(--line);border-radius:18px;padding:9px 11px 10px}
+.att-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.att-lbl{font-size:12.5px;font-weight:800;color:var(--ink-2);padding-bottom:4px}
+.att-left{display:inline-flex;align-items:baseline;gap:4px;line-height:1}
+.att-num{font-family:var(--f-num);font-weight:800;font-size:56px;line-height:.82;letter-spacing:.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.att-num.is-low{color:var(--fail-text)}
+.att-cap{font-family:var(--f-num);font-weight:700;font-size:22px;color:var(--ink-3)}
+.bulbs{display:flex;gap:5px;margin-top:7px}
+.bulb{flex:1 1 0;min-width:0;max-width:48px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:var(--lamp-off);color:var(--ink-3);box-shadow:inset 0 3px 5px rgba(0,0,0,.16);font-style:normal;transition:background .15s,box-shadow .15s,color .15s}
+.bulb span{font-family:var(--f-num);font-weight:800;font-size:13px;line-height:1;opacity:.55}
+.bulb.is-lit{background:radial-gradient(circle at 35% 30%,#FFF3BF,#FFC43D 56%,#E7A400 100%);color:var(--lamp-on-num);box-shadow:0 0 0 2px #B37A00,0 3px 9px rgba(255,196,61,.55)}
+.bulb.is-lit span{opacity:.9}
+.bulb.is-lit.is-extra{background:radial-gradient(circle at 35% 30%,#E9FFF7,#6FE3BB 56%,#22A67A 100%);color:#02241A;box-shadow:0 0 0 2px #07603F,0 3px 9px rgba(52,197,147,.5)}
+.bulb.is-extra:not(.is-lit){box-shadow:inset 0 0 0 2px var(--go)}
+.att-foot{font-size:11px;font-weight:600;color:var(--ink-3);margin-top:7px;line-height:1.4}
+
+.chance{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--stop-soft);border:2px dashed var(--stop-strong);border-radius:16px;padding:7px 8px 7px 11px}
+.chance.is-used{background:var(--card-2);border:2px solid var(--line)}
+.chance-info{min-width:0;display:flex;flex-direction:column;gap:1px}
+.chance-badge{font-family:var(--f-jua);font-size:14px;line-height:1.25;color:var(--stop-text)}
+.chance-badge b{font-family:var(--f-num);font-weight:800;font-size:19px;margin-left:2px;letter-spacing:.02em}
+.chance-badge.is-used{color:var(--ink-2)}
+.chance-desc{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chance-btn{flex:none;min-height:44px;padding:0 13px;border-radius:999px;background:var(--stop);color:var(--stop-ink);border:2px solid var(--edge);font-family:var(--f-jua);font-size:14px;box-shadow:0 4px 0 var(--shadow);white-space:nowrap}
+.chance-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:94px;padding:8px 5px;border-radius:20px;border:3px solid var(--edge);color:#fff;box-shadow:0 6px 0 var(--shadow);line-height:1.1;text-align:center;transition:transform .07s,box-shadow .07s}
+.act:active{transform:translateY(4px);box-shadow:0 2px 0 var(--shadow)}
+.act-main{font-family:var(--f-black);font-weight:400;font-size:30px;letter-spacing:.01em;line-height:1.08}
+.act-main b{font-size:19px;font-weight:400;letter-spacing:0}
+.act-word{font-family:var(--f-black);font-weight:400;font-size:33px;letter-spacing:.04em;line-height:1}
+.act-stop .act-main,.act-go .act-main{font-size:23px;line-height:1.15}
+.act-sub{font-size:11.5px;font-weight:800;opacity:.96;line-height:1.3}
+.act-success{background:linear-gradient(180deg,#0B8159,#065238)}
+.act-fail{background:linear-gradient(180deg,#D43939,#AE2626)}
+.act-fail.is-last{box-shadow:0 6px 0 var(--shadow),0 0 0 3px var(--stop)}
+.act-stop{background:linear-gradient(180deg,#FFD15C,#FFBB22);color:var(--stop-ink)}
+.act-stop .act-sub,.act-stop .act-word{color:var(--stop-ink)}
+.act-go{background:linear-gradient(180deg,#0B8159,#065238)}
+
+.result{margin-top:12px;border-radius:20px;padding:14px 12px 12px;text-align:center;border:3px solid var(--go);background:var(--go-soft);position:relative;overflow:hidden}
+.res-ribbon{display:inline-block;font-family:var(--f-black);font-weight:400;font-size:15px;letter-spacing:.08em;line-height:1.3;padding:5px 15px 6px;border-radius:999px;background:var(--ink);color:var(--on-ink)}
+.res-big{font-family:var(--f-num);font-weight:800;font-size:78px;line-height:.95;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.res-big span{font-family:var(--f-jua);font-size:22px;margin-left:2px}
+.res-sub{font-family:var(--f-jua);font-size:15.5px;line-height:1.35;color:var(--go-text)}
+.res-acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:11px}
+.btn-jump{min-height:50px;border-radius:15px;background:var(--ink);color:var(--on-ink);font-weight:800;font-size:15px;padding:0 14px;border:2px solid var(--edge);box-shadow:0 4px 0 var(--shadow)}
+.btn-jump:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.btn-ghost2{min-height:50px;border-radius:15px;background:var(--card);border:2px solid var(--ink);font-weight:800;font-size:13px;padding:0 13px;color:var(--ink)}
+.result.busted{border-color:var(--fail);background:var(--fail-soft)}
+.result.busted .res-ribbon{background:var(--fail);color:#fff}
+.result.busted .res-big{color:var(--fail-text)}
+.result.busted .res-sub{color:var(--fail-text)}
+.result.jackpot{border-color:var(--stop-strong);background:linear-gradient(180deg,#FFD665,#FFBD2C);color:var(--stop-ink);animation:jackGlow 1.15s ease-in-out infinite alternate}
+.result.jackpot .res-ribbon{background:#2A1C00;color:#FFD665}
+.result.jackpot .res-big{color:#2A1C00}
+.result.jackpot .res-sub{color:#3A2700}
+.result.jackpot .btn-jump{background:#2A1C00;color:#FFD665;border-color:#2A1C00}
+.result.jackpot .btn-ghost2{background:rgba(255,255,255,.5);border-color:#2A1C00;color:#2A1C00}
+.result.jackpot .res-ribbon{animation:jackPop .55s ease-out both}
+.result.jackpot .res-big{animation:jackPop .65s .06s ease-out both}
+@keyframes jackPop{0%{transform:scale(.55);opacity:0}55%{transform:scale(1.14);opacity:1}100%{transform:scale(1)}}
+@keyframes jackGlow{from{box-shadow:0 0 0 0 rgba(255,196,61,0),inset 0 0 0 3px rgba(255,255,255,0)}to{box-shadow:0 0 0 7px rgba(255,196,61,.35),inset 0 0 0 3px rgba(255,255,255,.5)}}
+
+.sc-foot{display:flex;gap:8px;margin-top:10px}
+.undo{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border-radius:14px;border:2px solid var(--line);background:var(--card-2);font-weight:800;font-size:13px;color:var(--ink)}
+.undo svg{width:19px;height:19px;flex:none}
+.undo .u-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.undo small{font-weight:600;color:var(--ink-2);font-size:11.5px}
+.undo[disabled]{opacity:.48;color:var(--ink-3)}
+.undo:active:not([disabled]){transform:translateY(2px)}
+.wipe{flex:none;min-height:48px;padding:0 12px;border-radius:14px;border:2px solid var(--fail);color:var(--fail-text);background:var(--fail-soft);font-weight:800;font-size:12.5px}
+
+/* ============ LIVE: 타이머 ============ */
+.timer-card{padding:12px 13px 13px}
+.timer-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.card-kicker{font-family:var(--f-jua);font-size:15px;color:var(--ink)}
+.timer-presets{display:flex;gap:5px;flex-wrap:wrap}
+.preset{min-height:44px;padding:0 10px;border-radius:999px;border:2px solid var(--line);background:var(--card-2);font-weight:800;font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.preset.is-on{background:var(--ink);color:var(--on-ink);border-color:var(--edge)}
+.timer-digits{font-family:var(--f-num);font-weight:800;font-size:74px;line-height:.92;letter-spacing:.02em;text-align:center;margin-top:6px;color:var(--ink);font-variant-numeric:tabular-nums}
+.timer-note{text-align:center;font-size:12px;font-weight:700;color:var(--ink-2);min-height:18px;line-height:1.4}
+.timer-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:8px}
+.timer-btn{min-height:54px;border-radius:17px;border:3px solid var(--edge);background:linear-gradient(180deg,#0B8159,#065238);color:#fff;font-family:var(--f-black);font-weight:400;font-size:20px;box-shadow:0 4px 0 var(--shadow)}
+.timer-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.timer-btn.is-pause{background:linear-gradient(180deg,#FFD15C,#FFBB22);color:var(--stop-ink)}
+.timer-btn.ghost{background:var(--card-2);color:var(--ink);font-family:var(--f-jua);font-weight:400;font-size:18px}
+.timer-card.is-run .timer-digits{color:var(--go-text)}
+.timer-card.is-low .timer-digits{color:var(--fail-text);animation:lowPulse .6s ease-in-out infinite alternate}
+.timer-card.is-ended{border-color:var(--fail);background:var(--fail-soft);box-shadow:0 6px 0 var(--fail-strong)}
+.timer-card.is-ended .timer-digits{color:var(--fail-text)}
+.timer-card.is-ended .timer-note{color:var(--fail-text);font-family:var(--f-jua);font-size:15px}
+@keyframes lowPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+
+/* ============ LIVE: 규칙 요약 ============ */
+.howto ol{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.howto li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.howto li b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--ink);color:var(--on-ink);font-family:var(--f-num);font-size:15px;font-weight:800;line-height:1;margin-top:1px}
+.howto li em{font-style:normal;font-weight:800;color:var(--ink)}
+.howto .go-w{color:var(--go-text)}
+.howto .stop-w{color:var(--stop-text)}
+.howto .fail-w{color:var(--fail-text)}
+
+/* ============ 탭바 ============ */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:3px solid var(--edge);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 0 rgba(35,25,66,.06)}
+.tab{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}
+.tab-ic{display:grid;place-items:center;width:46px;height:30px;border-radius:999px}
+.tab-ic svg{width:23px;height:23px}
+.tab.is-on{color:var(--ink)}
+.tab.is-on .tab-ic{background:var(--ink);color:var(--on-ink)}
+
+/* ============ 순위·기록 ============ */
+.board-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;grid-template-areas:"lead" "matrix" "edit" "pts" "share" "danger"}
+.area-lead{grid-area:lead}
+.area-matrix{grid-area:matrix;min-width:0}
+.area-edit{grid-area:edit}
+.area-pts{grid-area:pts}
+.area-share{grid-area:share;min-width:0}
+.area-danger{grid-area:danger}
+.lead{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lead-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:16px;border:2px solid var(--line);background:var(--card-2)}
+.lead-row.is-top{border-color:var(--stop-strong);background:var(--stop-soft)}
+.lead-rank{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-num);font-weight:800;font-size:29px;line-height:1;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.lead-row.is-top .lead-rank{background:var(--stop);border-color:var(--stop-strong);color:var(--stop-ink)}
+.lead-main{flex:1;min-width:0}
+.lead-name{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-family:var(--f-jua);font-size:18px;line-height:1.2;color:var(--ink)}
+.lead-name .tie{font-family:var(--f-read);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--ink);color:var(--on-ink)}
+.lead-bonus{font-family:var(--f-read);font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--tcs);color:var(--tct)}
+.lead-detail{margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-total{flex:none;font-family:var(--f-num);font-weight:800;font-size:42px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.lead-total small{font-family:var(--f-jua);font-size:13px;margin-left:1px;color:var(--ink-2)}
+
+.mx{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mx-team{border:2px solid var(--line);border-radius:16px;padding:7px 7px 8px;background:var(--card-2);min-width:0}
+.mx-team.is-active{border-color:var(--tc);box-shadow:0 0 0 2px var(--tcs)}
+.mx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:0 3px}
+.mx-name{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-jua);font-size:16px;line-height:1.2;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--tc)}
+.mx-total{flex:none;font-family:var(--f-num);font-weight:800;font-size:23px;line-height:1;color:var(--ink)}
+.mx-total small{font-family:var(--f-jua);font-size:11px;margin-left:1px;color:var(--ink-2)}
+.mx-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:62px;padding:4px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink-2);line-height:1.15;text-align:center;transition:transform .08s}
+.cell:active{transform:scale(.96)}
+.c-top{max-width:100%;font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-top b{font-family:var(--f-num);font-weight:800;font-size:14px;margin-right:2px;color:var(--ink-2)}
+.c-mid{font-family:var(--f-jua);font-size:15px;line-height:1.15;white-space:nowrap}
+.c-bot{font-size:10px;font-weight:800;white-space:nowrap;opacity:.95}
+.cell.st-won{background:var(--go-soft);border-color:var(--go);color:var(--go-text)}
+.cell.st-won .c-top,.cell.st-won .c-top b{color:var(--go-text)}
+.cell.st-won.st-3{background:var(--stop-soft);border-color:var(--stop-strong);color:var(--stop-text)}
+.cell.st-won.st-3 .c-top,.cell.st-won.st-3 .c-top b{color:var(--stop-text)}
+.cell.st-pending{background:var(--stop-soft);border-color:var(--stop-strong);border-style:dashed;color:var(--stop-text)}
+.cell.st-pending .c-top,.cell.st-pending .c-top b{color:var(--stop-text)}
+.cell.st-busted{background:var(--fail-soft);border-color:var(--fail);color:var(--fail-text)}
+.cell.st-busted .c-top,.cell.st-busted .c-top b{color:var(--fail-text)}
+.cell.st-play{border-style:dashed;color:var(--ink-2)}
+.cell.is-live{box-shadow:0 0 0 3px var(--stop)}
+
+.edit-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.edit-row{border:2px solid var(--line);border-radius:16px;padding:8px;background:var(--card-2)}
+.edit-top{display:flex;align-items:center;gap:8px}
+.edit-chip{flex:none;width:36px;height:36px;border-radius:11px;background:var(--tc);color:#fff;display:grid;place-items:center;font-family:var(--f-num);font-weight:800;font-size:21px;line-height:1}
+.name-input{flex:1;min-width:0;min-height:46px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-family:var(--f-jua);font-size:17px;color:var(--ink)}
+.bonus-val{flex:none;font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.bonus-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.bonus-btn{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;color:var(--ink)}
+.bonus-btn:active{transform:translateY(2px)}
+.bonus-btn.plus{background:var(--go-soft);border-color:var(--go);color:var(--go-text)}
+.bonus-btn.minus{background:var(--fail-soft);border-color:var(--fail);color:var(--fail-text)}
+
+.pts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.pts-item{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 5px;border-radius:14px;border:2px solid var(--line);background:var(--card-2);min-width:0}
+.pts-item span{font-family:var(--f-jua);font-size:13.5px;white-space:nowrap}
+.pts-input{width:62px;min-width:0;min-height:44px;padding:0;text-align:center;font-family:var(--f-num);font-weight:800;font-size:24px;line-height:1;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+
+.danger-acts{display:grid;gap:8px;margin-top:10px}
+.danger-btn{min-height:52px;padding:5px 12px;border-radius:14px;border:2px solid var(--fail);background:var(--fail-soft);color:var(--fail-text);font-weight:800;font-size:14px;line-height:1.25}
+.danger-btn small{display:block;font-weight:600;font-size:11.5px;opacity:.95}
+.danger-btn.fill{background:var(--fail);color:#fff}
+.danger-btn:active{transform:translateY(2px)}
+
+/* ============ 다른 선생님과 점수 주고받기 (공유 코드) ============ */
+.share-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.share-btn{flex:1 1 150px;min-height:46px;padding:6px 10px;border-radius:14px;border:2px solid var(--edge);background:var(--card-2);color:var(--ink);font-weight:800;font-size:13.5px;line-height:1.25;box-shadow:0 3px 0 rgba(35,25,66,.14)}
+.share-btn.primary{background:var(--ink);color:var(--on-ink);box-shadow:0 3px 0 var(--shadow)}
+.share-btn:active{transform:translateY(2px)}
+.share-code{display:block;width:100%;margin-top:4px;min-height:72px;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:16px;line-height:1.4;resize:vertical;word-break:break-all;-webkit-appearance:none;appearance:none}
+.share-code::placeholder{color:var(--ink-3);font-weight:600;opacity:.85}
+.share-code:focus{outline:3px solid rgba(59,29,112,.22);outline-offset:1px}
+.share-status{font-size:12px;line-height:1.5;font-weight:700;color:var(--ink-2);margin-top:6px}
+.share-status:empty{display:none}
+.share-status.is-warn{color:var(--fail-text)}
+
+/* ============ 진행표·순환 ============ */
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;grid-template-areas:"tl" "rot" "sw"}
+.area-tl{grid-area:tl}
+.area-rot{grid-area:rot;min-width:0}
+.area-sw{grid-area:sw}
+.tl{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.tl li{display:flex;gap:10px;align-items:center;padding:8px 9px;border-radius:14px;border:2px solid var(--line);background:var(--card-2)}
+.tl-time{flex:none;min-width:82px;text-align:center;font-family:var(--f-num);font-weight:800;font-size:19px;line-height:1.15;padding:5px 6px;border-radius:10px;background:var(--ink);color:var(--on-ink);white-space:nowrap}
+.tl-body{min-width:0}
+.tl-body b{display:block;font-family:var(--f-jua);font-weight:400;font-size:16px;line-height:1.25;color:var(--ink)}
+.tl-body span{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.4;margin-top:1px}
+.tl li.tl-open .tl-time{background:var(--stop);color:var(--stop-ink)}
+.tl li.tl-a .tl-time{background:var(--t1);color:#fff}
+.tl li.tl-rest .tl-time{background:var(--t4);color:#fff}
+.tl li.tl-b .tl-time{background:var(--t3);color:#fff}
+.tl li.tl-end .tl-time{background:var(--t2);color:#fff}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px;padding:4px;border-radius:16px;border:2px solid var(--line);background:var(--card-2)}
+.seg button{min-height:44px;border-radius:12px;font-family:var(--f-jua);font-size:14px;color:var(--ink-2)}
+.seg button.is-on{background:var(--ink);color:var(--on-ink)}
+.rounds{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.rounds::-webkit-scrollbar{display:none}
+.round-chip{flex:1 0 auto;min-height:50px;padding:4px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card-2);font-family:var(--f-num);font-weight:800;font-size:20px;line-height:1.05;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.round-chip small{font-family:var(--f-read);font-weight:700;font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.round-chip.is-on{background:var(--stop);border-color:var(--stop-strong);color:var(--stop-ink);box-shadow:0 3px 0 var(--stop-strong)}
+.round-chip.is-on small{color:var(--stop-ink)}
+.rot-wrap{min-width:0;margin-top:8px}
+.rot-table{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.rot-table th{font-family:var(--f-jua);font-weight:400;font-size:13px;line-height:1.1;color:var(--ink-2);padding:2px 0 3px;text-align:center}
+.rot-table thead th small{display:block;font-family:var(--f-read);font-weight:700;font-size:10px;color:var(--ink-3);margin-top:1px}
+.rot-table thead th.is-on{color:var(--stop-text)}
+.rot-table thead th.is-on small{color:var(--stop-text)}
+.rot-table th:first-child{width:52px}
+.rot-team{display:inline-block;font-family:var(--f-jua);font-size:13px;line-height:1.2;padding:3px 6px 4px;border-radius:8px;background:var(--tcs);color:var(--tct);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.rot-table td{padding:0}
+.rot-cell{width:100%;min-height:58px;padding:4px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;color:var(--ink)}
+.rot-cell b{font-family:var(--f-num);font-weight:800;font-size:23px}
+.rot-cell span{max-width:100%;font-size:10.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rot-cell.is-col-on{background:var(--stop-soft);border-color:var(--stop-strong)}
+.rot-cell.is-col-on span{color:var(--stop-text)}
+.rot-cell.is-live{box-shadow:0 0 0 3px var(--go)}
+.rot-cell:active{transform:scale(.95)}
+
+.sw-display{font-family:var(--f-num);font-weight:800;font-size:86px;line-height:.95;letter-spacing:.02em;text-align:center;margin-top:8px;min-height:86px;display:grid;place-items:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.sw-display.is-hide{color:var(--ink-3);letter-spacing:.12em;animation:hidePulse 1s ease-in-out infinite alternate}
+.sw-display.is-good{color:var(--go-text)}
+@keyframes hidePulse{from{opacity:.55}to{opacity:1}}
+.sw-sub{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-2);min-height:20px;line-height:1.4}
+.sw-acts{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:10px}
+.sw-btn{min-height:60px;border-radius:18px;border:3px solid var(--edge);background:linear-gradient(180deg,#0B8159,#065238);color:#fff;font-family:var(--f-black);font-weight:400;font-size:22px;box-shadow:0 5px 0 var(--shadow)}
+.sw-btn.is-stop{background:linear-gradient(180deg,#D43939,#AE2626)}
+.sw-btn.ghost{background:var(--card-2);color:var(--ink);font-family:var(--f-jua);font-weight:400;font-size:18px}
+.sw-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.sw-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;margin-top:10px;padding:6px 11px;border-radius:14px;border:2px solid var(--line);background:var(--card-2);font-size:13px;font-weight:800;color:var(--ink);text-align:left}
+.sw-switch{flex:none;position:relative;width:54px;height:32px;border-radius:999px;background:var(--lamp-off);transition:background .15s;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.sw-switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .15s}
+.sw-toggle[aria-checked="true"] .sw-switch{background:var(--go)}
+.sw-toggle[aria-checked="true"] .sw-switch::after{transform:translateX(22px)}
+
+/* ============ 토스트 / 모달 / 컨페티 ============ */
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));z-index:70;max-width:min(92vw,560px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--on-ink);font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .18s,transform .18s;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-back{position:absolute;inset:0;background:rgba(18,10,40,.58)}
+.modal-card{position:relative;width:min(100%,420px);padding:20px 18px 16px;border-radius:24px;border:3px solid var(--edge);background:var(--card);box-shadow:0 8px 0 var(--shadow);animation:modalIn .18s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.modal-card h2{font-family:var(--f-jua);font-weight:400;font-size:21px;line-height:1.25;color:var(--ink)}
+.modal-card p{margin-top:8px;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink-2)}
+.modal-acts{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:16px}
+.modal-cancel,.modal-ok,.modal-alt{min-height:54px;border-radius:16px;border:2px solid var(--edge);box-shadow:0 4px 0 var(--shadow);font-family:var(--f-jua);font-size:18px}
+.modal-cancel{background:var(--card-2);color:var(--ink)}
+.modal-ok{background:var(--go);color:#fff}
+.modal.is-danger .modal-ok{background:var(--fail);color:#fff}
+.modal-alt{background:var(--fail-soft);color:var(--fail-text);font-size:16px}
+.modal-alt[hidden]{display:none}
+.modal.has-alt .modal-acts{grid-template-columns:1fr 1fr;grid-template-areas:"cancel alt" "ok ok"}
+.modal.has-alt .modal-cancel{grid-area:cancel}
+.modal.has-alt .modal-alt{grid-area:alt}
+.modal.has-alt .modal-ok{grid-area:ok;font-size:20px}
+.modal.has-alt #modalBody{white-space:pre-line;font-size:13px;text-align:left;max-height:46vh;overflow:auto}
+.modal-cancel:active,.modal-ok:active,.modal-alt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+
+.confetti{position:fixed;inset:0;z-index:85;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;display:block;border-radius:2px;opacity:.96;animation-name:confFall;animation-timing-function:cubic-bezier(.2,.6,.4,1);animation-fill-mode:forwards}
+@keyframes confFall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--x),112vh,0) rotate(var(--r));opacity:.85}}
+
+/* ============ 넓은 화면 (iPad · TV) ============ */
+html[data-wide] body{padding-bottom:132px}
+html[data-wide] .wrap{max-width:1180px;padding:10px 22px 0}
+html[data-wide] .mast-in{padding:8px 22px 7px}
+html[data-wide] .mast-ttl h1{font-size:27px}
+html[data-wide] .mast-ttl p{font-size:13px}
+html[data-wide] .strip-head{margin:0 2px 4px}
+html[data-wide] .strip-title{font-size:18px}
+html[data-wide] .teams{gap:12px}
+html[data-wide] .team{min-height:88px;border-radius:20px}
+html[data-wide] .team-band{font-size:18px;padding:7px 6px 6px}
+html[data-wide] .team.is-active .team-band{font-size:20px;padding:8px 6px 6px}
+html[data-wide] .team-score{font-size:37px;margin-top:4px}
+html[data-wide] .team-sub{font-size:12px}
+html[data-wide] .team-input{font-size:20px;min-height:52px}
+html[data-wide] .chips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible;padding-bottom:2px;margin-top:-2px}
+html[data-wide] .chip{justify-content:center;font-size:14px;min-height:48px}
+html[data-wide] .live-grid{grid-template-columns:minmax(0,1.32fr) minmax(330px,.68fr);gap:16px;align-items:start}
+html[data-wide] .side-col{gap:14px}
+html[data-wide] .stage-card{padding:16px 20px 14px;border-radius:28px}
+html[data-wide] .sc-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:14px 18px;align-items:stretch;margin-top:12px}
+html[data-wide] .sc-a{display:flex;flex-direction:column;gap:12px;min-width:0}
+html[data-wide] .sc-a .ladder{margin-top:0}
+html[data-wide] .sc-a .banner{margin-top:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+html[data-wide] .sc-b{display:flex;flex-direction:column;gap:10px;min-width:0}
+html[data-wide] .sc-b .att{margin-top:0}
+html[data-wide] .sc-b .chance{margin-top:0}
+html[data-wide] .sc-b .actions,html[data-wide] .sc-b .result{margin-top:0}
+html[data-wide] .sc-letter{width:52px;height:52px;font-size:34px;border-radius:16px}
+html[data-wide] .sc-ttl h2{font-size:28px}
+html[data-wide] .sc-meta{font-size:13.5px}
+html[data-wide] .ladder{gap:8px}
+html[data-wide] .ladder li{padding:9px 6px 8px;border-radius:16px}
+html[data-wide] .lad-go{font-size:24px}
+html[data-wide] .lad-pt{font-size:14px}
+html[data-wide] .banner{padding:12px 16px}
+html[data-wide] .b-tag{font-size:17px}
+html[data-wide] .b-text{font-size:31px}
+html[data-wide] .b-sub{font-size:14.5px}
+html[data-wide] .att{padding:10px 15px 10px}
+html[data-wide] .att-num{font-size:72px}
+html[data-wide] .att-cap{font-size:26px}
+html[data-wide] .att-lbl{font-size:14.5px}
+html[data-wide] .bulb{max-width:46px}
+html[data-wide] .bulb span{font-size:14px}
+html[data-wide] .att-foot{font-size:12.5px}
+html[data-wide] .chance{padding:9px 10px 9px 15px}
+html[data-wide] .chance-badge{font-size:17px}
+html[data-wide] .chance-desc{font-size:12.5px}
+html[data-wide] .chance-btn{min-height:48px;font-size:16px;padding:0 16px}
+html[data-wide] .actions{gap:14px}
+html[data-wide] .act{min-height:98px;border-radius:22px}
+html[data-wide] .act-main{font-size:38px}
+html[data-wide] .act-main b{font-size:26px}
+html[data-wide] .act-word{font-size:36px}
+html[data-wide] .act-stop .act-main,html[data-wide] .act-go .act-main{font-size:30px}
+html[data-wide] .act-sub{font-size:14px}
+html[data-wide] .res-big{font-size:110px}
+html[data-wide] .res-big span{font-size:30px}
+html[data-wide] .res-sub{font-size:20px}
+html[data-wide] .res-ribbon{font-size:18px}
+html[data-wide] .btn-jump,.btn-ghost2{min-height:56px;font-size:17px}
+html[data-wide] .timer-digits{font-size:88px}
+html[data-wide] .timer-btn{min-height:60px;font-size:23px}
+html[data-wide] .card{padding:18px}
+html[data-wide] .card h2{font-size:22px}
+html[data-wide] .tabbar{left:50%;right:auto;bottom:10px;transform:translateX(-50%);width:min(560px,94vw);border:3px solid var(--edge);border-radius:24px;overflow:hidden;padding-bottom:0;box-shadow:0 6px 0 var(--shadow)}
+html[data-wide] .tab{min-height:54px}
+html[data-wide] .tab-ic{height:26px;width:44px}
+html[data-wide] .tab-ic svg{width:21px;height:21px}
+html[data-wide] .tab-tx{font-size:11px}
+html[data-wide] .toast{bottom:104px}
+html[data-wide] .board-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"lead matrix" "edit matrix" "pts matrix" "share matrix" "danger matrix";align-items:start}
+html[data-wide] .pts-item{flex-direction:column;gap:2px;padding:6px 3px 7px}
+html[data-wide] .pts-input{width:100%;max-width:88px}
+html[data-wide] .mx-cells{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:1024px){ html[data-wide] .mx-cells{grid-template-columns:repeat(8,minmax(0,1fr))} }
+html[data-wide] .cell{min-height:70px}
+html[data-wide] .cell .c-mid{font-size:16px}
+html[data-wide] .cell .c-bot{font-size:11px}
+html[data-wide] .cell .c-top{font-size:11px}
+html[data-wide] .plan-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);grid-template-areas:"tl rot" "sw rot";align-items:start}
+html[data-wide] .rot-cell{min-height:70px}
+html[data-wide] .rot-cell b{font-size:28px}
+html[data-wide] .rot-cell span{font-size:12px}
+html[data-wide] .rot-team{font-size:15px}
+html[data-wide] .sw-display{font-size:110px;min-height:110px}
+html[data-wide] .sw-btn{min-height:64px;font-size:25px}
+html[data-wide] .tl-body b{font-size:18px}
+html[data-wide] .tl-body span{font-size:12.5px}
+html[data-wide] .tl-time{font-size:21px;min-width:96px}
+
+/* ---- 넓고 낮은 화면 (가로 iPad · 900px 안팎 TV): 한 화면에 다 들어오게 촘촘히 ---- */
+@media (min-width:720px) and (max-height:860px){
+  html[data-wide] .mast-in{padding:5px 22px 5px}
+  html[data-wide] .mast-ttl h1{font-size:23px}
+  html[data-wide] .mast-ttl p{display:none}
+  html[data-wide] .mast::after{height:9px}
+  html[data-wide] .wrap{padding-top:6px}
+  html[data-wide] .strip-head{margin-bottom:0}
+  html[data-wide] .teams{gap:8px}
+  html[data-wide] .team{min-height:70px}
+  html[data-wide] .team-band{font-size:16px;padding:4px 6px}
+  html[data-wide] .team.is-active .team-band{font-size:17px;padding:5px 6px 4px}
+  html[data-wide] .team-score{font-size:30px;margin-top:2px}
+  html[data-wide] .team-sub{font-size:11px;margin-top:1px}
+  html[data-wide] .chips{gap:5px}
+  html[data-wide] .chip{min-height:44px;font-size:12.5px}
+  html[data-wide] .chip-l{width:26px;height:26px;font-size:16px}
+  html[data-wide] .sc-letter{width:42px;height:42px;font-size:26px;border-radius:12px}
+  html[data-wide] .sc-ttl h2{font-size:22px}
+  html[data-wide] .sc-meta{margin-top:2px;font-size:12px}
+  html[data-wide] .stage-card{padding:9px 16px 9px}
+  html[data-wide] .sc-grid{gap:8px 16px;margin-top:7px}
+  html[data-wide] .sc-b{gap:7px}
+  html[data-wide] .sc-a{gap:8px}
+  html[data-wide] .ladder li{padding:5px 6px 4px}
+  html[data-wide] .lad-go{font-size:19px}
+  html[data-wide] .lad-pt{font-size:12px}
+  html[data-wide] .banner{padding:7px 13px}
+  html[data-wide] .b-tag{font-size:13px}
+  html[data-wide] .b-text{font-size:22px}
+  html[data-wide] .b-sub{font-size:12px}
+  html[data-wide] .att{padding:6px 13px 6px}
+  html[data-wide] .att-num{font-size:52px}
+  html[data-wide] .att-cap{font-size:20px}
+  html[data-wide] .att-lbl{font-size:12px}
+  html[data-wide] .bulbs{gap:4px;margin-top:4px}
+  html[data-wide] .bulb{max-width:34px}
+  html[data-wide] .bulb span{font-size:11px}
+  html[data-wide] .att-foot{font-size:11px;margin-top:4px}
+  html[data-wide] .chance{padding:5px 8px 5px 12px}
+  html[data-wide] .chance-badge{font-size:14px}
+  html[data-wide] .chance-desc{font-size:11.5px}
+  html[data-wide] .chance-btn{min-height:44px;font-size:14px;padding:0 13px}
+  html[data-wide] .actions{gap:12px}
+  html[data-wide] .act{min-height:80px;border-radius:18px}
+  html[data-wide] .act-main{font-size:30px}
+  html[data-wide] .act-stop .act-main,html[data-wide] .act-go .act-main{font-size:22px}
+  html[data-wide] .act-word{font-size:26px}
+  html[data-wide] .act-sub{font-size:12px}
+  html[data-wide] .res-big{font-size:74px}
+  html[data-wide] .res-sub{font-size:16px}
+  html[data-wide] .sc-foot{margin-top:7px}
+  html[data-wide] .undo{min-height:44px}
+  html[data-wide] .card{padding:12px}
+  html[data-wide] .timer-digits{font-size:68px}
+  html[data-wide] .timer-btn{min-height:48px;font-size:19px}
+  html[data-wide] .howto li{font-size:11.5px}
+  html[data-wide] .tabbar{bottom:6px}
+  html[data-wide] .tab{min-height:46px}
+  html[data-wide] .tab-ic{height:22px}
+  html[data-wide] .tab-tx{font-size:10.5px}
+  html[data-wide] .toast{bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="mast-ttl">
+      <h1><span class="show">틈만나면</span> 초등부 진행기</h1>
+      <p>2시간 교실 게임쇼 · 4개 조 · 3GO 성공 <span id="mast3go">50</span>점</p>
+    </div>
+    <button type="button" class="sound-btn" id="soundBtn" data-act="sound-toggle" aria-pressed="false">소리 OFF</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- =================== 1) 진행 =================== -->
+  <section class="view" id="view-live" aria-label="진행">
+    <div class="strip-head">
+      <span class="strip-title">조 선택 <small>탭해서 진행할 조를 고르세요</small></span>
+      <button type="button" class="mini-btn" id="editNamesBtn" data-act="toggle-edit-names" aria-pressed="false">팀 이름 편집</button>
+    </div>
+    <div class="teams" id="teamStrip"></div>
+
+    <div class="chips-wrap">
+      <div class="chips" id="gameChips" role="group" aria-label="게임 선택"></div>
+    </div>
+
+    <div class="clip-bar" id="clipBar" aria-label="선택된 게임 SBS 공식 영상">
+      <span class="clip-bar-lbl"><strong>방송 영상 확인</strong>누르면 SBS 공식 클립이 열려요</span>
+      <a class="clip" data-clip="A" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC484506331">A. 비커 퐁~ 영상</a>
+      <a class="clip" data-clip="B" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC475547382" hidden>B. 물병 세우기 영상</a>
+      <a class="clip" data-clip="C" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477600534" hidden>C. 달걀판 옮기기 영상</a>
+      <a class="clip" data-clip="D" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC482566253" hidden>D. 지우개 킬링샷 영상</a>
+      <a class="clip" data-clip="E" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477442480" hidden>E. 주사위 쌓기 영상</a>
+      <a class="clip" data-clip="F" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC475873841" hidden>F. 딱지 넘기기 영상</a>
+      <a class="clip" data-clip="G" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477863113" hidden>G. 주먹 야구 영상</a>
+      <a class="clip" data-clip="H" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC472662185" hidden>H. 컵 차기 영상</a>
+    </div>
+
+    <div class="live-grid">
+      <article class="stage-card" id="stageCard" data-st="play" aria-live="polite"></article>
+
+      <aside class="side-col">
+        <section class="card timer-card" id="timerCard" aria-label="부스 타이머">
+          <div class="timer-top">
+            <span class="card-kicker">부스 타이머</span>
+            <div class="timer-presets" role="group" aria-label="타이머 시간 선택">
+              <button type="button" class="preset" data-act="timer-preset" data-ms="60000">1:00</button>
+              <button type="button" class="preset" data-act="timer-preset" data-ms="120000">2분 이동</button>
+              <button type="button" class="preset is-on" data-act="timer-preset" data-ms="540000">9분 부스</button>
+            </div>
+          </div>
+          <div class="timer-digits" id="timerDigits">09:00</div>
+          <div class="timer-note" id="timerNote">부스 9분 타이머 · 시작을 누르세요</div>
+          <div class="timer-btns">
+            <button type="button" class="timer-btn" id="timerToggle" data-act="timer-toggle">시작</button>
+            <button type="button" class="timer-btn ghost" data-act="timer-reset">초기화</button>
+          </div>
+        </section>
+
+        <section class="card howto" aria-label="게임 규칙 요약">
+          <h2>틈만나면 규칙 4줄</h2>
+          <ol>
+            <li><b>1</b><span>도전 기회 <em>10회</em>를 <em>1GO → 2GO → 3GO</em>가 함께 써요.</span></li>
+            <li><b>2</b><span>도전 1회마다 <em>성공·실패 모두</em> 기회가 1회 줄어요.</span></li>
+            <li><b>3</b><span><em class="go-w">성공!</em> 하면 <em class="stop-w">STOP</em>(지금 점수 확정) 또는 <em class="go-w">GO</em>(다음 난이도 도전)를 고르고, 0회가 되면 <em class="fail-w">이 게임 점수 0점 초기화!</em></span></li>
+            <li><b>4</b><span><em class="go-w">3GO</em>까지 성공하면 대박! <em>3GO 점수</em>를 확정 획득해요.</span></li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =================== 2) 순위·기록 =================== -->
+  <section class="view" id="view-board" aria-label="순위와 기록">
+    <div class="board-grid">
+      <section class="card area-lead">
+        <h2>실시간 순위</h2>
+        <ol class="lead" id="leadList"></ol>
+      </section>
+
+      <section class="card area-matrix">
+        <h2>4개 조 × 8개 게임 <span class="h2sub">칸을 누르면 그 조·그 게임으로 이동</span></h2>
+        <div class="mx" id="matrix"></div>
+      </section>
+
+      <section class="card area-edit">
+        <h2>팀 이름 · 보너스 점수</h2>
+        <div class="edit-list" id="editList"></div>
+      </section>
+
+      <section class="card area-pts">
+        <h2>단계별 점수 설정</h2>
+        <div class="pts-grid">
+          <label class="pts-item"><span>1GO</span><input class="pts-input" type="text" inputmode="numeric" maxlength="3" data-field="pts" data-stage="1" aria-label="1GO 점수"><span>점</span></label>
+          <label class="pts-item"><span>2GO</span><input class="pts-input" type="text" inputmode="numeric" maxlength="3" data-field="pts" data-stage="2" aria-label="2GO 점수"><span>점</span></label>
+          <label class="pts-item"><span>3GO</span><input class="pts-input" type="text" inputmode="numeric" maxlength="3" data-field="pts" data-stage="3" aria-label="3GO 점수"><span>점</span></label>
+        </div>
+        <p class="hint">이미 확정된 점수는 그대로 남아요. 바꾼 점수는 다음 확정부터 적용돼요.</p>
+      </section>
+
+      <section class="card area-share" id="shareCard" aria-label="점수 내보내기와 불러오기">
+        <h2>📤📥 다른 선생님과 점수 주고받기 <span class="h2sub">내보내기 · 불러오기</span></h2>
+        <p class="hint">이 기기에 입력한 점수를 <b>공유 코드</b>나 <b>JSON 파일</b>로 내보내 보내면, 받은 선생님이 자기 기기에서 불러올 수 있어요. 기기마다 저장소가 따로라서 자동 실시간 동기화는 되지 않아요.</p>
+        <div class="share-btns">
+          <button type="button" class="share-btn primary" data-act="share-export" id="shareExportBtn">📤 점수 내보내기</button>
+          <button type="button" class="share-btn" data-act="share-file" id="shareFileBtn">💾 JSON 파일로 저장</button>
+        </div>
+        <textarea class="share-code" id="shareBox" rows="3" placeholder="📤 점수 내보내기를 누르면 공유 코드가 여기에 나와요. 받은 코드는 여기에 붙여넣으세요." spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="공유 코드"></textarea>
+        <div class="share-btns">
+          <button type="button" class="share-btn primary" data-act="share-import" id="shareImportBtn">📥 점수 불러오기</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card area-danger">
+        <h2>되돌리기 · 초기화</h2>
+        <div class="danger-acts">
+          <button type="button" class="undo board-undo" data-act="undo" id="boardUndo" disabled><span class="u-tx">되돌리기</span></button>
+          <button type="button" class="danger-btn" data-act="reset-game" id="resetGameBtn">현재 게임 기록 초기화</button>
+          <button type="button" class="danger-btn fill" data-act="reset-all">전체 초기화</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- =================== 3) 진행표·순환 =================== -->
+  <section class="view" id="view-plan" aria-label="진행표와 순환">
+    <div class="plan-grid">
+      <section class="card area-tl">
+        <h2>120분 진행표</h2>
+        <ol class="tl" id="timeline"></ol>
+      </section>
+
+      <section class="card area-rot">
+        <h2>부스 순환표 <span class="h2sub">칸을 누르면 그 조·그 게임으로 이동</span></h2>
+        <div class="seg" role="group" aria-label="1부 2부 선택">
+          <button type="button" data-act="rot-half" data-half="1" id="rotHalf1">1부 · A~D</button>
+          <button type="button" data-act="rot-half" data-half="2" id="rotHalf2">2부 · E~H</button>
+        </div>
+        <div class="rounds" id="roundChips" role="group" aria-label="라운드 선택"></div>
+        <div class="rot-wrap"><table class="rot-table" id="rotTable" aria-label="조별 라운드 순환표"></table></div>
+        <p class="hint" id="rotHalfNote"></p>
+      </section>
+
+      <section class="card area-sw">
+        <h2>스톱워치 10초 맞추기</h2>
+        <p class="hint">초를 숨기고, 10.00초라고 느껴질 때 멈춤을 누르세요. 오프닝 시범·동점전 게임으로 좋아요.</p>
+        <div class="sw-display" id="swDisplay" aria-live="polite">??.??</div>
+        <div class="sw-sub" id="swSub">시작을 누르면 시간이 흘러요</div>
+        <div class="sw-acts">
+          <button type="button" class="sw-btn" id="swMain" data-act="sw-start">시작</button>
+          <button type="button" class="sw-btn ghost" data-act="sw-reset">초기화</button>
+        </div>
+        <button type="button" class="sw-toggle" id="swVis" data-act="sw-vis" role="switch" aria-checked="false">
+          <span>진행 중인 시간 화면에 보이기</span><span class="sw-switch" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="card area-guides" id="gameGuides">
+        <h2>전체 게임 준비물 · 규칙 · 영상 <span class="h2sub">부스별 1조(4~5명) 기준</span></h2>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">A. 비커 퐁~ <small>68회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC484506331">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>종이컵 6~8개, 탁구공 5~6개, 마스킹테이프(던지는 선)</p>
+            <p class="guide-sec"><b>규칙</b>테이프 선 뒤에서 탁구공을 책상/바닥에 꼭 1번 튕겨 종이컵 안에 넣기. 1명씩 돌아가며 도전, 들어가 있는 컵은 그대로 유지.</p>
+            <p class="guide-stages">1GO 2개 / 2GO 3개 / 3GO 4개</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">B. 물병 세우기 <small>30회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC475547382">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>500ml 생수병 4개(물 1/3~1/4만 채움), 수건·매트 1장(소리 방지)</p>
+            <p class="guide-sec"><b>규칙</b>책상 위 수건에 물병을 한 바퀴 돌려 똑바로 세우기(흔들림 없이 2초 유지). 조원이 번갈아 도전해 세운 병 개수로 성공 판정.</p>
+            <p class="guide-stages">1GO 2병 / 2GO 3병 / 3GO 4병</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">C. 달걀판 탁구공 옮기기 <small>38회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477600534">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>빈 30구 달걀판 1~2개, 탁구공 4개(여분 포함)</p>
+            <p class="guide-sec"><b>규칙</b>달걀판 첫 칸에 놓은 탁구공을 불지 않고 다음 칸으로 톡 쳐서 한 칸씩 이동시키기. 중간에 떨어지면 해당 회차 실패(1회 차감).</p>
+            <p class="guide-stages">1GO 2줄(4칸) / 2GO 3줄(6칸) / 3GO 4줄(8칸)</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">D. 지우개 킬링샷! <small>62회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC482566253">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>큰 지우개 2~4개, 표적용 종이컵·빈 볼펜 박스 5개, 마스킹테이프</p>
+            <p class="guide-sec"><b>규칙</b>출발선에서 손가락으로 지우개를 튕겨 책상 위 표적 쓰러뜨리기. 1인 1타격 릴레이로 진행, 쓰러진 표적 개수를 합산.</p>
+            <p class="guide-stages">1GO 2개 / 2GO 3개 / 3GO 4개</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">E. 젓가락 주사위 쌓기 <small>37회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477442480">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>나무젓가락 5쌍(1인 1쌍), 큰 주사위 6~8개</p>
+            <p class="guide-sec"><b>규칙</b>손을 대지 않고 젓가락으로만 주사위를 집어 한 층씩 세로로 쌓기. 조원 1명당 1개씩 번갈아 올리고 마지막 3초 버티면 성공!</p>
+            <p class="guide-stages">1GO 4층(3초) / 2GO 5층 / 3GO 6층</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">F. 딱지 2개 넘기기 <small>34회 · 줄넘기 대체</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC475873841">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>종이 딱지 6~10장(A4·색지로 접은 것), 평평한 바닥 또는 두꺼운 책상</p>
+            <p class="guide-sec"><b>규칙</b>바닥에 놓은 상대 딱지 2장을 내 딱지로 내려쳐 뒤집기. 완전히 180° 뒤집혀야 인정. 3GO는 한 번에 2장 동시 또는 연속 2번 뒤집기!</p>
+            <p class="guide-stages">1GO 1개 / 2GO 2개 / 3GO 2개 동시·연속</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">G. 주먹 야구 <small>41회 · 폼볼+우유갑</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC477863113">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>말랑한 폼볼/스펀지공 2~3개, 빈 우유갑 5~6개(종이컵 대체 가능), 출발선 테이프</p>
+            <p class="guide-sec"><b>규칙</b>안전하게 주먹으로 폼볼을 쳐서 반대편 벽 쪽 우유갑 쓰러뜨리기(교실 뒤쪽·벽면 활용). 1인 1타석씩 쳐서 쓰러진 개수 합산.</p>
+            <p class="guide-stages">1GO 2개 / 2GO 3개 / 3GO 4개 이상</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-top"><h3 class="guide-ttl">H. 컵 차기 <small>12회</small></h3><a class="guide-clip" href="https://programs.sbs.co.kr/enter/teum/clip/82063/OC472662185">SBS 클립</a></div>
+            <p class="guide-sec"><b>준비물</b>종이컵 6~10개(찌그러짐 여분 포함), 의자 2~3개 뒤로 물려 공간 확보</p>
+            <p class="guide-sec"><b>규칙</b>발등·발안쪽으로 종이컵을 제기처럼 차서 다음 친구에게 이어 주기. 바닥에 떨어지기 전 연속으로 연결한 횟수로 성공 판정.</p>
+            <p class="guide-stages">1GO 3번 / 2GO 4번 / 3GO 5번</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="화면 이동">
+  <button type="button" class="tab is-on" role="tab" data-act="tab" data-tab="live" aria-selected="true">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+    <span class="tab-tx">진행</span>
+  </button>
+  <button type="button" class="tab" role="tab" data-act="tab" data-tab="board" aria-selected="false">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5v2.2a3 3 0 0 0 3 3"/><path d="M16 5h3v2.2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg></span>
+    <span class="tab-tx">순위·기록</span>
+  </button>
+  <button type="button" class="tab" role="tab" data-act="tab" data-tab="plan" aria-selected="false">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8 14h3"/><path d="M13 14h3"/><path d="M8 17.2h3"/></svg></span>
+    <span class="tab-tx">진행표·순환</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" data-act="modal-cancel"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+    <div class="modal-acts">
+      <button type="button" class="modal-cancel" id="modalCancel" data-act="modal-cancel">취소</button>
+      <button type="button" class="modal-alt" id="modalAlt" data-act="modal-alt" hidden>전체 덮어쓰기</button>
+      <button type="button" class="modal-ok" id="modalOk" data-act="modal-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   데이터
+   ===================================================================== */
+var PREFIX = 'teum.v1.';
+var UI = 'teum.ui.';
+var TEAM_IDS = ['t1','t2','t3','t4'];
+var TEAM_DEFAULT = { t1:'1조', t2:'2조', t3:'3조', t4:'4조' };
+var GAME_IDS = ['A','B','C','D','E','F','G','H'];
+var GAMES = [
+  { id:'A', name:'비커 퐁~', short:'비커 퐁~', tiny:'비커', ep:'68회', note:'', rules:['바닥 1번 튕겨 컵 2개','바닥 1번 튕겨 컵 3개','바닥 1번 튕겨 컵 4개'], props:'종이컵 6~8개 · 탁구공 5~6개 · 마스킹테이프(던지는 선)', how:['테이프 선 뒤에서 탁구공을 책상/바닥에 1번 튕겨 종이컵 안에 넣어요.','조원 순서대로 1번씩 도전하고, 이미 들어간 컵은 유지돼요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC484506331' },
+  { id:'B', name:'물병 세우기', short:'물병 세우기', tiny:'물병', ep:'30회', note:'', rules:['물병 2개 세우기','물병 3개 세우기','물병 4개 세우기'], props:'500ml 생수병 4개(물 1/3~1/4) · 수건·매트 1장(소리 방지)', how:['수건 위에서 물병을 한 바퀴 돌려 똑바로 세워요(2초 유지).','조원이 번갈아 던져 세운 물병 개수로 판정해요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC475547382' },
+  { id:'C', name:'달걀판 탁구공 옮기기', short:'달걀판', tiny:'달걀판', ep:'38회', note:'', rules:['달걀판 2줄(4칸) 옮기기','달걀판 3줄(6칸) 옮기기','달걀판 4줄(8칸) 옮기기'], props:'빈 30구 달걀판 1~2개 · 탁구공 4개(여분 포함)', how:['첫 칸에 둔 탁구공을 불지 않고 다음 칸으로 톡 쳐서 옮겨요.','중간에 바닥으로 떨어지면 그 회차는 실패(1회 차감)예요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC477600534' },
+  { id:'D', name:'지우개 킬링샷!', short:'지우개 킬링샷', tiny:'지우개', ep:'62회', note:'', rules:['표적 2개 맞히기','표적 3개 맞히기','표적 4개 맞히기'], props:'큰 지우개 2~4개 · 종이컵/빈 볼펜 박스 5개 · 마스킹테이프', how:['출발선에서 손가락으로 지우개를 튕겨 표적을 쓰러뜨려요.','1인 1타격 릴레이로 쓰러진 표적 개수를 합산해요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC482566253' },
+  { id:'E', name:'젓가락 주사위 쌓기', short:'주사위 쌓기', tiny:'주사위', ep:'37회', note:'', rules:['4층(3초) 쌓기','5층 쌓기','6층 쌓기'], props:'나무젓가락 5쌍(1인 1쌍) · 큰 주사위 6~8개', how:['손대지 않고 젓가락으로만 주사위를 집어 세로로 쌓아요.','조원이 1개씩 번갈아 올리고 마지막에 3초 버티면 성공!'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC477442480' },
+  { id:'F', name:'딱지 2개 넘기기', short:'딱지 넘기기', tiny:'딱지', ep:'34회', note:'줄넘기 대체', rules:['딱지 1개 넘기기','딱지 2개 넘기기','딱지 2개 동시·연속 넘기기'], props:'종이 딱지 6~10장(A4·색지 제작 가능) · 평평한 바닥', how:['바닥에 둔 딱지 2장을 내 딱지로 내려쳐 180° 뒤집어요.','3GO는 한 번에 2장 동시 또는 연속 2번 뒤집기 성공!'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC475873841' },
+  { id:'G', name:'주먹 야구', short:'주먹 야구', tiny:'야구', ep:'41회', note:'폼볼+우유갑', rules:['우유갑 2개 맞히기','우유갑 3개 맞히기','우유갑 4개 이상 맞히기'], props:'말랑한 폼볼/스펀지공 2~3개 · 빈 우유갑 5~6개 · 테이프', how:['안전하게 주먹으로 폼볼을 쳐서 벽 쪽 우유갑을 쓰러뜨려요.','교실 뒤쪽 공간을 활용하고 1인 1타석씩 합산해요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC477863113' },
+  { id:'H', name:'컵 차기', short:'컵 차기', tiny:'컵', ep:'12회', note:'', rules:['종이컵 3번 차기','종이컵 4번 차기','종이컵 5번 차기'], props:'종이컵 6~10개(여분 포함) · 책상/의자 살짝 뒤로 정리', how:['발등이나 발안쪽으로 종이컵을 제기처럼 차서 친구에게 연결해요.','바닥에 떨어지기 전 연속으로 이어 찬 횟수로 판정해요.'], clip:'https://programs.sbs.co.kr/enter/teum/clip/82063/OC472662185' }
+];
+var GAME_BY = {};
+GAMES.forEach(function(p){ GAME_BY[p.id] = p; });
+var DEF_PTS = { 1:10, 2:25, 3:50 };
+
+var SCHEDULE = [
+  { from:0, to:10, cls:'tl-open', title:'오프닝 · 규칙 시범', desc:'스톱워치 10초 맞추기로 규칙 설명 · 조별 자리' },
+  { from:10, to:54, cls:'tl-a', title:'1부 부스 순환', desc:'A~D 부스 · 9분 도전 + 2분 이동 · R1~R4' },
+  { from:54, to:64, cls:'tl-rest', title:'휴식 · 간식 · 중간 점수 발표', desc:'순위·기록 화면으로 중간 순위 공개' },
+  { from:64, to:108, cls:'tl-b', title:'2부 부스 순환', desc:'E~H 부스 · 9분 도전 + 2분 이동 · R1~R4' },
+  { from:108, to:120, cls:'tl-end', title:'최종 집계 · 동점전 · 시상 · 정리', desc:'동점이면 스톱워치 10초 맞추기로 결정' }
+];
+
+var ROT = {
+  1: { label:'1부 · A~D', games:['A','B','C','D'], rounds:[{s:10,e:19},{s:21,e:30},{s:32,e:41},{s:43,e:52}] },
+  2: { label:'2부 · E~H', games:['E','F','G','H'], rounds:[{s:64,e:73},{s:75,e:84},{s:86,e:95},{s:97,e:106}] }
+};
+
+/* =====================================================================
+   저장소 (localStorage: 모두가 보는 기록 / sessionStorage: 이 기기의 화면 상태)
+   ===================================================================== */
+function lsGetRaw(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function lsGet(key, def){
+  try{ var v = localStorage.getItem(key); return v == null ? def : JSON.parse(v); }
+  catch(e){ return def; }
+}
+function lsSetRaw(key, val){ try{ localStorage.setItem(key, val); }catch(e){} }
+function lsSet(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+function lsDel(key){ try{ localStorage.removeItem(key); }catch(e){} }
+function sGet(key, def){
+  try{ var v = sessionStorage.getItem(UI + key); return v == null ? def : JSON.parse(v); }
+  catch(e){ return def; }
+}
+function sSet(key, val){ try{ sessionStorage.setItem(UI + key, JSON.stringify(val)); }catch(e){} }
+
+function cellKey(t, g){ return PREFIX + 'cell.' + t + '.' + g; }
+function nameKey(t){ return PREFIX + 'team.' + t + '.name'; }
+function chanceKey(t){ return PREFIX + 'chance.' + t; }
+function bonusKey(t){ return PREFIX + 'bonus.' + t; }
+function ptsKey(i){ return PREFIX + 'pts.' + i; }
+
+/* =====================================================================
+   상태 모델
+   cell = { st:'play'|'pending'|'won'|'busted', stage:1..3, used:0..12, cap:10|12, banked:null|number, pend:0|1..3 }
+     play    : 지금 stage 난이도에 도전 중 (성공/실패 모두 used+1)
+     pending : pend 단계 성공! STOP(확정) / GO(다음 난이도) 대기
+     won     : banked 점수 획득 확정 (pend = 성공한 단계)
+     busted  : 도전 기회 소진 → 이 게임 0점 (banked = 0)
+   ===================================================================== */
+function chanceUsed(t){ return lsGet(chanceKey(t), 0) ? 1 : 0; }
+function nameOf(t){
+  var v = lsGet(nameKey(t), null);
+  if(typeof v === 'string' && v.trim()) return v.trim().slice(0, 10);
+  return TEAM_DEFAULT[t];
+}
+function bonusOf(t){
+  var v = Number(lsGet(bonusKey(t), 0));
+  return isFinite(v) ? Math.round(v) : 0;
+}
+function ptsAll(){
+  var p = {};
+  for(var i=1;i<=3;i++){
+    var v = Number(lsGet(ptsKey(i), DEF_PTS[i]));
+    p[i] = (isFinite(v) && v >= 0) ? Math.min(999, Math.round(v)) : DEF_PTS[i];
+  }
+  return p;
+}
+function freshCell(t){
+  return { st:'play', stage:1, used:0, cap: chanceUsed(t) ? 12 : 10, banked:null, pend:0 };
+}
+function getCell(t, g){
+  var raw = lsGet(cellKey(t, g), null);
+  if(!raw || typeof raw !== 'object') return freshCell(t);
+  var c = { st:'play', stage:1, used:0, cap:10, banked:null, pend:0 };
+  c.st = (raw.st === 'play' || raw.st === 'pending' || raw.st === 'won' || raw.st === 'busted') ? raw.st : 'play';
+  var st = Number(raw.stage); c.stage = (st >= 1 && st <= 3) ? Math.floor(st) : 1;
+  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(12, Math.floor(u)) : 0;
+  c.cap = (Number(raw.cap) === 12) ? 12 : 10;
+  if(raw.banked === null || raw.banked === undefined){ c.banked = null; }
+  else { var b = Number(raw.banked); c.banked = isFinite(b) ? b : null; }
+  var pd = Number(raw.pend); c.pend = (pd >= 1 && pd <= 3) ? Math.floor(pd) : 0;
+  if(c.used > c.cap) c.used = c.cap;
+  if(c.st === 'busted' && c.banked === null) c.banked = 0;
+  if(c.st === 'won' && c.banked === null) c.banked = 0;
+  return c;
+}
+function isFresh(c){ return c.st === 'play' && c.stage === 1 && c.used === 0; }
+function teamTotal(t){
+  var s = bonusOf(t);
+  for(var i=0;i<GAME_IDS.length;i++){
+    var c = getCell(t, GAME_IDS[i]);
+    if(c.st === 'won') s += (Number(c.banked) || 0);
+  }
+  return s;
+}
+function wonList(t){
+  var out = [];
+  for(var i=0;i<GAME_IDS.length;i++){
+    var c = getCell(t, GAME_IDS[i]);
+    if(c.st === 'won') out.push({ g:GAME_IDS[i], pts:(Number(c.banked) || 0), st:c.pend });
+  }
+  return out;
+}
+
+/* =====================================================================
+   되돌리기(Undo) — 바뀐 localStorage 키의 '이전 원문'을 그대로 보관해 복원
+   ===================================================================== */
+function undoList(){
+  try{ var v = JSON.parse(sessionStorage.getItem(UI + 'undo') || '[]'); return Array.isArray(v) ? v : []; }
+  catch(e){ return []; }
+}
+function saveUndoList(l){ try{ sessionStorage.setItem(UI + 'undo', JSON.stringify(l.slice(-40))); }catch(e){} }
+function pushUndo(entry){ var l = undoList(); l.push(entry); saveUndoList(l); }
+function undoTop(){ var l = undoList(); return l.length ? l[l.length - 1] : null; }
+
+function undoInnerHtml(u){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 2.3 8.4"/><path d="M4 4v5h5"/></svg>'
+    + '<span class="u-tx">되돌리기' + (u ? ' <small>' + esc(u.label) + '</small>' : ' <small>되돌릴 동작 없음</small>') + '</span>';
+}
+function commit(changes, label){
+  var prev = [];
+  for(var i=0;i<changes.length;i++){
+    var ch = changes[i];
+    prev.push([ch.key, lsGetRaw(ch.key)]);
+    if(ch.val === undefined) lsDel(ch.key); else lsSet(ch.key, ch.val);
+  }
+  pushUndo({ label:label, prev:prev });
+}
+
+/* =====================================================================
+   화면 상태 (sessionStorage)
+   ===================================================================== */
+var S = { tab:'live', team:'t1', game:'A', editNames:false, sound:false, rotHalf:1, rotRound:1 };
+(function loadUI(){
+  var t0 = sGet('tab', 'live'); S.tab = (t0 === 'live' || t0 === 'board' || t0 === 'plan') ? t0 : 'live';
+  var tm = sGet('team', 't1'); S.team = TEAM_IDS.indexOf(tm) >= 0 ? tm : 't1';
+  var gm = sGet('game', 'A'); S.game = GAME_IDS.indexOf(gm) >= 0 ? gm : 'A';
+  S.sound = sGet('sound', false) === true;
+  S.rotHalf = sGet('rotHalf', 1) === 2 ? 2 : 1;
+  var rr = Number(sGet('rotRound', 1)); S.rotRound = (rr >= 1 && rr <= 4) ? Math.floor(rr) : 1;
+})();
+
+/* =====================================================================
+   작은 도구들
+   ===================================================================== */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(ch){
+    return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '"' ? '&quot;' : '&#39;';
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function gameOf(g){ return GAME_BY[g] || GAMES[0]; }
+function nextGame(g){
+  var idx = GAME_IDS.indexOf(g);
+  if(idx < 0) return 'A';
+  var half = idx < 4 ? 0 : 4;
+  return GAME_IDS[half + ((idx - half + 1) % 4)];
+}
+var toastTimer = 0;
+function toast(msg){
+  var el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 2700);
+}
+
+/* =====================================================================
+   사운드 (Web Audio — AudioContext 가 있을 때만, 기본 꺼짐, 탭에서만 울림)
+   ===================================================================== */
+var audioCtx = null;
+function audioReady(){
+  if(!S.sound) return null;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function tone(ac, freq, at, dur, type, vol){
+  try{
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, at);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, at + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(at); o.stop(at + dur + 0.03);
+  }catch(e){}
+}
+function sound(name){
+  var ac = audioReady();
+  if(!ac) return;
+  var t = ac.currentTime + 0.01, i, seq;
+  if(name === 'success'){ tone(ac,659.25,t,.12,'triangle',.2); tone(ac,880,t+.1,.18,'triangle',.2); }
+  else if(name === 'go'){ tone(ac,523.25,t,.09,'square',.09); tone(ac,659.25,t+.08,.09,'square',.09); tone(ac,783.99,t+.16,.16,'square',.11); }
+  else if(name === 'stop'){ tone(ac,783.99,t,.12,'triangle',.2); tone(ac,1046.5,t+.1,.22,'triangle',.2); }
+  else if(name === 'fail'){ tone(ac,233.08,t,.16,'sawtooth',.09); tone(ac,174.61,t+.12,.22,'sawtooth',.09); }
+  else if(name === 'bust'){ seq=[392,329.63,261.63,196,146.83]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.1,.2,'sawtooth',.11); }
+  else if(name === 'jackpot'){ seq=[523.25,659.25,783.99,1046.5,1318.5,1568]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.075,.22,'triangle',.19); tone(ac,1046.5,t+.46,.7,'triangle',.18); tone(ac,1318.5,t+.46,.7,'triangle',.13); }
+  else if(name === 'chance'){ tone(ac,880,t,.08,'sine',.17); tone(ac,1174.66,t+.07,.08,'sine',.17); tone(ac,1567.98,t+.14,.2,'sine',.18); }
+  else if(name === 'bell'){ tone(ac,880,t,.5,'sine',.24); tone(ac,1760,t,.4,'sine',.07); setTimeout(function(){ var a2 = audioReady(); if(a2){ var t2 = a2.currentTime + 0.01; tone(a2,880,t2,.5,'sine',.24); tone(a2,1760,t2,.4,'sine',.07); } }, 460); }
+  else if(name === 'undo'){ tone(ac,440,t,.09,'sine',.14); tone(ac,330,t+.08,.14,'sine',.14); }
+  else if(name === 'click'){ tone(ac,660,t,.05,'sine',.1); }
+}
+function toggleSound(){
+  S.sound = !S.sound;
+  sSet('sound', S.sound);
+  renderSoundBtn();
+  if(S.sound) sound('success');
+}
+function renderSoundBtn(){
+  var b = document.getElementById('soundBtn');
+  if(!b) return;
+  b.textContent = S.sound ? '소리 ON' : '소리 OFF';
+  b.classList.toggle('is-on', S.sound);
+  b.setAttribute('aria-pressed', S.sound ? 'true' : 'false');
+}
+
+/* =====================================================================
+   모달 (alert/confirm/prompt 대신 페이지 안 확인창)
+   ===================================================================== */
+var modalOkFn = null;
+var modalAltFn = null;
+var modalLastFocus = null;
+function openModal(opt){
+  modalOkFn = opt.onOk || null;
+  modalAltFn = opt.onAlt || null;
+  document.getElementById('modalTitle').textContent = opt.title || '';
+  document.getElementById('modalBody').textContent = opt.body || '';
+  document.getElementById('modalOk').textContent = opt.ok || '확인';
+  var alt = document.getElementById('modalAlt');
+  if(alt){
+    alt.hidden = !opt.onAlt;
+    alt.textContent = (opt.alt && opt.alt.label) || '전체 덮어쓰기';
+  }
+  var m = document.getElementById('modal');
+  m.classList.toggle('is-danger', !!opt.danger);
+  m.classList.toggle('has-alt', !!opt.onAlt);
+  m.hidden = false;
+  modalLastFocus = document.activeElement;
+  try{ document.getElementById('modalCancel').focus(); }catch(e){}
+}
+function closeModal(){
+  document.getElementById('modal').hidden = true;
+  modalOkFn = null;
+  modalAltFn = null;
+  if(modalLastFocus && modalLastFocus.focus){ try{ modalLastFocus.focus(); }catch(e){} }
+}
+function confirmModal(){
+  var fn = modalOkFn;
+  closeModal();
+  if(fn) fn();
+}
+function confirmModalAlt(){
+  var fn = modalAltFn;
+  closeModal();
+  if(fn) fn();
+}
+
+/* =====================================================================
+   게임 동작
+   ===================================================================== */
+function doSuccess(){
+  var t = S.team, g = S.game, c = getCell(t, g);
+  if(c.st !== 'play') return;
+  var P = ptsAll();
+  var used = Math.min(c.cap, c.used + 1);
+  if(c.stage >= 3){
+    var nc = { st:'won', stage:3, used:used, cap:c.cap, banked:P[3], pend:3 };
+    commit([{ key:cellKey(t,g), val:nc }], nameOf(t) + ' · ' + g + ' 3GO 성공 → ' + P[3] + '점 대박 (−1회)');
+    sound('jackpot');
+    fireConfetti();
+    renderAll();
+    toast(nameOf(t) + ' · ' + g + ' 3GO 대박 성공! ' + P[3] + '점 획득!');
+  } else if(used >= c.cap){
+    var nl = { st:'won', stage:c.stage, used:used, cap:c.cap, banked:P[c.stage], pend:c.stage };
+    commit([{ key:cellKey(t,g), val:nl }], nameOf(t) + ' · ' + g + ' 마지막 기회 ' + c.stage + 'GO 성공 → ' + P[c.stage] + '점 확정');
+    sound('success');
+    renderAll();
+    toast(nameOf(t) + ' · ' + g + ' 마지막 기회 성공! 남은 기회가 없어 ' + P[c.stage] + '점 자동 확정');
+  } else {
+    var np = { st:'pending', stage:c.stage, used:used, cap:c.cap, banked:null, pend:c.stage };
+    commit([{ key:cellKey(t,g), val:np }], nameOf(t) + ' · ' + g + ' ' + c.stage + 'GO 성공 (−1회)');
+    sound('success');
+    renderAll();
+  }
+}
+function doFail(){
+  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
+  if(c.st !== 'play') return;
+  var used = c.used + 1;
+  if(used >= c.cap){
+    var nb = { st:'busted', stage:c.stage, used:c.cap, cap:c.cap, banked:0, pend:0 };
+    commit([{ key:cellKey(t,g), val:nb }], tname + ' · ' + g + ' 도전 기회 소진 (0점)');
+    sound('bust');
+    renderAll();
+    shakeStage();
+    toast(tname + ' · ' + g + '. ' + gameOf(g).name + ' — 도전 기회 소진! 이 게임 점수 0점 초기화');
+  } else {
+    var nf = { st:'play', stage:c.stage, used:used, cap:c.cap, banked:null, pend:0 };
+    commit([{ key:cellKey(t,g), val:nf }], tname + ' · ' + g + ' 실패 −1회');
+    sound('fail');
+    renderAll();
+  }
+}
+function doStop(){
+  var t = S.team, g = S.game, c = getCell(t, g);
+  if(c.st !== 'pending') return;
+  var P = ptsAll();
+  var nw = { st:'won', stage:c.pend, used:c.used, cap:c.cap, banked:P[c.pend], pend:c.pend };
+  commit([{ key:cellKey(t,g), val:nw }], nameOf(t) + ' · ' + g + ' ' + c.pend + 'GO STOP → ' + P[c.pend] + '점 확정');
+  sound('success');
+  renderAll();
+  toast(nameOf(t) + ' · ' + g + ' ' + c.pend + 'GO 확정 → ' + P[c.pend] + '점 획득!');
+}
+function doGo(){
+  var t = S.team, g = S.game, c = getCell(t, g);
+  if(c.st !== 'pending' || c.pend >= 3) return;
+  var ng = { st:'play', stage:c.pend + 1, used:c.used, cap:c.cap, banked:null, pend:0 };
+  commit([{ key:cellKey(t,g), val:ng }], nameOf(t) + ' · ' + g + ' GO → ' + (c.pend + 1) + 'GO 도전');
+  sound('go');
+  renderAll();
+  toast(nameOf(t) + ' GO! ' + (c.pend + 1) + 'GO에 도전해요');
+}
+function askChance(){
+  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
+  if(chanceUsed(t)){ toast(tname + '는 이미 추가 도전권을 사용했어요 (0/1)'); return; }
+  if(c.st === 'won' || c.st === 'busted'){ toast('끝난 게임에는 찬스를 쓸 수 없어요'); return; }
+  openModal({
+    title: tname + ' 추가 도전권 +2회',
+    body: '이 게임의 도전 기회가 ' + c.cap + '회에서 12회로 늘어납니다. 추가 도전권은 이벤트 전체에서 ' + tname + '가 딱 한 번만 쓸 수 있어요. 지금 사용할까요?',
+    ok: '+2회 사용',
+    onOk: function(){
+      var nc = { st:c.st, stage:c.stage, used:c.used, cap:12, banked:c.banked, pend:c.pend };
+      commit([{ key:chanceKey(t), val:1 }, { key:cellKey(t,g), val:nc }], tname + ' · ' + g + ' 찬스 +2회');
+      sound('chance');
+      renderAll();
+      toast(tname + ' 추가 도전권 사용! 도전 기회가 12회로 늘었어요');
+    }
+  });
+}
+function askRetry(){
+  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
+  var desc = c.st === 'won' ? (c.banked + '점 기록') : c.st === 'busted' ? '0점 기록' : '진행 중 기록 (' + c.stage + 'GO · 도전 ' + c.used + '회)';
+  openModal({
+    title: '이 게임 기록 지우기',
+    body: tname + ' · ' + g + ' ' + gameOf(g).name + '의 ' + desc + '을 지우고 처음부터 다시 시작할까요?',
+    ok: '기록 지우고 다시 시작',
+    danger: true,
+    onOk: function(){
+      commit([{ key:cellKey(t,g), val:undefined }], tname + ' · ' + g + ' 기록 지우기');
+      renderAll();
+      toast(tname + ' · ' + g + ' ' + gameOf(g).name + ' — 처음부터 다시 도전!');
+    }
+  });
+}
+function nextBooth(){
+  var g = nextGame(S.game);
+  S.game = g; sSet('game', g);
+  renderAll();
+  toast('다음 부스: ' + g + '. ' + gameOf(g).name);
+}
+function addBonus(t, d){
+  if(TEAM_IDS.indexOf(t) < 0 || !isFinite(d)) return;
+  var cur = bonusOf(t);
+  commit([{ key:bonusKey(t), val:cur + d }], nameOf(t) + ' 보너스 ' + (d > 0 ? '+' : '') + d + '점');
+  renderAll();
+  toast(nameOf(t) + ' 보너스 ' + (d > 0 ? '+' : '') + d + ' → 현재 보너스 ' + (cur + d) + '점');
+}
+function askResetGame(){
+  var g = S.game, P = gameOf(g);
+  openModal({
+    title: g + '. ' + P.name + ' 기록 초기화',
+    body: '4개 조의 ' + g + '. ' + P.name + ' 게임 기록을 모두 지울까요? 다른 게임 점수와 보너스는 그대로 남아요.',
+    ok: '게임 기록 초기화',
+    danger: true,
+    onOk: function(){
+      var changes = TEAM_IDS.map(function(t){ return { key:cellKey(t, g), val:undefined }; });
+      commit(changes, g + '. ' + P.name + ' 전체 기록 지우기');
+      renderAll();
+      toast(g + '. ' + P.name + ' 기록을 4개 조 모두 초기화했어요');
+    }
+  });
+}
+function askResetAll(){
+  openModal({
+    title: '전체 초기화',
+    body: '모든 조의 점수·게임 기록·보너스·추가 도전권 사용 내역을 처음 상태로 되돌립니다. 바로 되돌리기로 한 번 복구할 수 있어요. 계속할까요?',
+    ok: '전체 초기화',
+    danger: true,
+    onOk: function(){
+      var changes = [];
+      TEAM_IDS.forEach(function(t){
+        changes.push({ key:chanceKey(t), val:undefined });
+        changes.push({ key:bonusKey(t), val:undefined });
+        GAME_IDS.forEach(function(g){ changes.push({ key:cellKey(t,g), val:undefined }); });
+      });
+      commit(changes, '전체 초기화');
+      renderAll();
+      toast('전체 점수와 기록을 초기화했어요');
+    }
+  });
+}
+/* =====================================================================
+   점수 내보내기 · 불러오기 (다른 선생님과 주고받기)
+   GitHub Pages 같은 정적 호스팅에서는 기기마다 브라우저 저장소(localStorage)가
+   따로라서 자동 동기화가 안 된다. 점수를 공유 코드(TEUM1:...)나 JSON 파일로
+   내보내 주고받는다. 불러올 때는 합치기(기존 기록 유지) / 전체 덮어쓰기를 고른다.
+   ===================================================================== */
+var SHARE_TAG = 'TEUM1:';
+function shareEnc(obj){
+  var json = JSON.stringify(obj);
+  var bin = '';
+  try{
+    var bytes = new TextEncoder().encode(json);
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+  }catch(e){ bin = unescape(encodeURIComponent(json)); }
+  return SHARE_TAG + btoa(bin);
+}
+function shareDec(code){
+  var s = String(code || '').replace(/\s+/g, '');
+  if(!s) return { err:'불러올 공유 코드를 먼저 붙여넣어 주세요.' };
+  if(s.indexOf(SHARE_TAG) === 0) s = s.slice(SHARE_TAG.length);
+  var json = null;
+  try{
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    json = new TextDecoder('utf-8').decode(bytes);
+  }catch(e){
+    if(s.charAt(0) === '{') json = s;
+    else return { err:'공유 코드를 읽을 수 없어요. 코드가 잘리지 않았는지 확인해 주세요.' };
+  }
+  var obj = null;
+  try{ obj = JSON.parse(json); }catch(e){ return { err:'공유 코드 내용이 손상됐어요. 다시 복사해 주세요.' }; }
+  if(!obj || obj.app !== 'teum-game-board' || !obj.data || typeof obj.data !== 'object') return { err:'틈만나면 진행기에서 내보낸 코드가 아니에요.' };
+  if(obj.v !== 1) return { err:'이 진행기에서 읽을 수 없는 버전의 코드예요.' };
+  return { obj:obj };
+}
+function shareSnap(){
+  var data = { cells:{}, names:{}, chance:{}, bonus:{}, pts:{} };
+  TEAM_IDS.forEach(function(t){
+    var n = lsGet(nameKey(t), null);
+    if(typeof n === 'string' && n.trim()) data.names[t] = n.trim().slice(0, 10);
+    if(chanceUsed(t)) data.chance[t] = 1;
+    var b = bonusOf(t);
+    if(b) data.bonus[t] = b;
+    GAME_IDS.forEach(function(g){
+      var raw = lsGet(cellKey(t, g), null);
+      if(raw && typeof raw === 'object') data.cells[t + '.' + g] = raw;
+    });
+  });
+  var p = ptsAll();
+  for(var i=1;i<=3;i++) if(p[i] !== DEF_PTS[i]) data.pts[i] = p[i];
+  return { app:'teum-game-board', v:1, ts:Date.now(), data:data };
+}
+function shareNormCell(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var c = { st:'play', stage:1, used:0, cap:10, banked:null, pend:0 };
+  c.st = (raw.st === 'play' || raw.st === 'pending' || raw.st === 'won' || raw.st === 'busted') ? raw.st : 'play';
+  var st = Number(raw.stage); c.stage = (st >= 1 && st <= 3) ? Math.floor(st) : 1;
+  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(12, Math.floor(u)) : 0;
+  c.cap = (Number(raw.cap) === 12) ? 12 : 10;
+  if(raw.banked === null || raw.banked === undefined){ c.banked = null; }
+  else { var b = Number(raw.banked); c.banked = isFinite(b) ? Math.max(0, Math.min(999, Math.round(b))) : null; }
+  var pd = Number(raw.pend); c.pend = (pd >= 1 && pd <= 3) ? Math.floor(pd) : 0;
+  if(c.used > c.cap) c.used = c.cap;
+  if((c.st === 'won' || c.st === 'busted') && c.banked === null) c.banked = 0;
+  return c;
+}
+function shareRank(c){
+  if(!c) return -1;
+  var sr = c.st === 'won' ? 3 : c.st === 'busted' ? 2 : c.st === 'pending' ? 1 : 0;
+  return c.used * 1000 + c.stage * 100 + sr;
+}
+function shareBuildChanges(obj, mode){
+  var d = obj.data || {};
+  var inCells = (d.cells && typeof d.cells === 'object') ? d.cells : {};
+  var inNames = (d.names && typeof d.names === 'object') ? d.names : {};
+  var inChance = (d.chance && typeof d.chance === 'object') ? d.chance : {};
+  var inBonus = (d.bonus && typeof d.bonus === 'object') ? d.bonus : {};
+  var inPts = (d.pts && typeof d.pts === 'object') ? d.pts : {};
+  var changes = [];
+  var n = { add:0, upd:0, keep:0, names:0, chance:0, bonus:0, pts:0 };
+  function put(key, val){ changes.push({ key:key, val:val }); }
+  var merge = (mode === 'merge');
+
+  TEAM_IDS.forEach(function(t){
+    var nm = inNames[t];
+    nm = (typeof nm === 'string') ? nm.replace(/\s+/g, ' ').trim().slice(0, 10) : '';
+    var curName = lsGet(nameKey(t), null);
+    if(merge){
+      if(nm && (curName === null || curName === undefined || curName === '')){ put(nameKey(t), nm); n.names++; }
+    } else if(nm){ if(curName !== nm){ put(nameKey(t), nm); n.names++; } }
+    else if(curName !== null && curName !== undefined){ put(nameKey(t), undefined); n.names++; }
+
+    var ch = (Number(inChance[t]) === 1);
+    var curCh = chanceUsed(t);
+    if(ch && !curCh){ put(chanceKey(t), 1); n.chance++; }
+    else if(!merge && !ch && curCh){ put(chanceKey(t), undefined); n.chance++; }
+
+    var bn = Number(inBonus[t]); bn = isFinite(bn) ? Math.round(bn) : 0;
+    var curBn = bonusOf(t);
+    if(merge){ if(bn && !curBn){ put(bonusKey(t), bn); n.bonus++; } }
+    else if(bn !== curBn){ put(bonusKey(t), bn ? bn : undefined); n.bonus++; }
+
+    GAME_IDS.forEach(function(g){
+      var inc = shareNormCell(inCells[t + '.' + g]);
+      var curRaw = lsGet(cellKey(t, g), null);
+      var hasCur = (curRaw !== null && curRaw !== undefined);
+      if(!inc){
+        if(!merge && hasCur){ put(cellKey(t, g), undefined); n.upd++; }
+        return;
+      }
+      if(!hasCur){
+        if(isFresh(inc)) return;
+        put(cellKey(t, g), inc); n.add++; return;
+      }
+      var cur = shareNormCell(curRaw);
+      if(merge){
+        if(shareRank(inc) > shareRank(cur)){ put(cellKey(t, g), inc); n.upd++; }
+        else n.keep++;
+      } else if(JSON.stringify(inc) !== JSON.stringify(cur)){
+        put(cellKey(t, g), inc); n.upd++;
+      }
+    });
+  });
+
+  var curPts = ptsAll();
+  for(var i=1;i<=3;i++){
+    var v = Number(inPts[i]); var ok = (inPts[i] !== undefined && inPts[i] !== null && inPts[i] !== '' && isFinite(v));
+    var iv = ok ? Math.max(0, Math.min(999, Math.round(v))) : DEF_PTS[i];
+    if(iv !== curPts[i]){ put(ptsKey(i), iv === DEF_PTS[i] ? undefined : iv); n.pts++; }
+  }
+
+  var parts = [];
+  if(n.add) parts.push('새 기록 ' + n.add + '칸');
+  if(n.upd) parts.push((merge ? '더 많이 진행된 기록 ' : '바뀌는 기록 ') + n.upd + '칸');
+  if(n.keep) parts.push('이미 최신이라 그대로 ' + n.keep + '칸');
+  if(n.names) parts.push('팀 이름 ' + n.names + '개');
+  if(n.chance) parts.push('추가 도전권 ' + n.chance + '개');
+  if(n.bonus) parts.push('보너스 ' + n.bonus + '개');
+  if(n.pts) parts.push('점수 설정 ' + n.pts + '개');
+  return { changes:changes, summary:parts.length ? parts.join(' · ') : '' };
+}
+function shareCellLine(raw){
+  var c = shareNormCell(raw);
+  if(!c || isFresh(c)) return '';
+  if(c.st === 'won') return '✓' + (Number(c.banked) || 0) + '점';
+  if(c.st === 'busted') return '✕0점';
+  if(c.st === 'pending') return '성공! 대기(' + c.pend + 'GO)';
+  return '진행 ' + c.stage + 'GO · ' + c.used + '/' + c.cap + '회';
+}
+function sharePreview(obj){
+  var d = obj.data || {};
+  var inCells = (d.cells && typeof d.cells === 'object') ? d.cells : {};
+  var inNames = (d.names && typeof d.names === 'object') ? d.names : {};
+  var lines = [];
+  TEAM_IDS.forEach(function(t){
+    var nm = (typeof inNames[t] === 'string' && inNames[t].trim()) ? inNames[t].trim().slice(0, 10) : TEAM_DEFAULT[t];
+    var parts = [];
+    GAME_IDS.forEach(function(g){
+      var s = shareCellLine(inCells[t + '.' + g]);
+      if(s) parts.push(g + ' ' + s);
+    });
+    if(d.chance && Number(d.chance[t]) === 1) parts.push('찬스 사용');
+    if(d.bonus && isFinite(Number(d.bonus[t])) && Math.round(Number(d.bonus[t]))) parts.push('보너스 ' + Math.round(Number(d.bonus[t])) + '점');
+    lines.push(nm + ': ' + (parts.length ? parts.join(' · ') : '기록 없음'));
+  });
+  if(d.pts && typeof d.pts === 'object'){
+    var pp = [];
+    for(var i=1;i<=3;i++){
+      var v = Number(d.pts[i]);
+      if(d.pts[i] !== undefined && d.pts[i] !== null && d.pts[i] !== '' && isFinite(v)) pp.push(i + 'GO ' + Math.max(0, Math.min(999, Math.round(v))) + '점');
+    }
+    if(pp.length) lines.push('점수 설정: ' + pp.join(' / '));
+  }
+  return lines.join('\n');
+}
+function shareSetStatus(msg, warn){
+  var el = document.getElementById('shareStatus');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('is-warn', !!warn);
+}
+function shareCopyFallback(text){
+  try{
+    var box = document.getElementById('shareBox');
+    if(!box) return false;
+    box.focus(); box.select();
+    try{ box.setSelectionRange(0, box.value.length); }catch(e2){}
+    return !!document.execCommand('copy');
+  }catch(e){ return false; }
+}
+function shareCopy(text, cb){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(shareCopyFallback(text)); });
+      return;
+    }
+  }catch(e){}
+  cb(shareCopyFallback(text));
+}
+function shareExport(){
+  var box = document.getElementById('shareBox');
+  try{
+    var code = shareEnc(shareSnap());
+    if(box) box.value = code;
+    shareCopy(code, function(ok){
+      if(ok){
+        shareSetStatus('공유 코드를 만들어 복사했어요. 카톡·문자로 보내거나, 받는 선생님이 📥 점수 불러오기 칸에 붙여넣으면 돼요.', false);
+        toast('공유 코드를 복사했어요');
+      } else {
+        shareSetStatus('공유 코드를 만들었어요. 위 칸의 코드를 길게 눌러 전체 복사해 보내세요.', false);
+        toast('공유 코드를 만들었어요 — 칸에서 길게 눌러 복사');
+      }
+    });
+  }catch(e){
+    shareSetStatus('공유 코드를 만들지 못했어요.', true);
+  }
+}
+function shareDownload(){
+  try{
+    var snap = shareSnap();
+    var json = JSON.stringify(snap, null, 2);
+    var blob = new Blob([json], { type:'application/json' });
+    var d = new Date();
+    var name = '틈만나면-진행기-점수-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json';
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 1500);
+    shareSetStatus('JSON 파일(' + name + ')로 저장했어요. 카톡·문자·드라이브로 보내면 돼요. 받은 파일의 내용을 📥 점수 불러오기 칸에 붙여넣어도 돼요.', false);
+    toast('점수 JSON 파일을 저장했어요');
+  }catch(e){
+    shareSetStatus('이 브라우저에서는 파일 저장이 안 돼요. 📤 점수 내보내기 코드를 복사해 보내세요.', true);
+  }
+}
+function shareCommit(obj, mode){
+  var res = shareBuildChanges(obj, mode);
+  if(!res.changes.length){
+    var same = (mode === 'merge') ? '합칠 새 기록이 없어요. 이미 이 기기와 같은 상태예요.' : '코드 내용이 이 기기와 이미 같아요.';
+    shareSetStatus(same, false); toast(same); return;
+  }
+  commit(res.changes, (mode === 'merge') ? '점수 합치기' : '점수 전체 덮어쓰기');
+  renderAll();
+  shareSetStatus(((mode === 'merge') ? '합쳤어요 · ' : '전체 덮어썼어요 · ') + res.summary + ' · 되돌리기로 되돌릴 수 있어요', false);
+  toast((mode === 'merge') ? '점수를 합쳤어요' : '점수를 전체 덮어썼어요');
+  var box = document.getElementById('shareBox');
+  if(box) box.value = '';
+}
+function shareImportPreview(){
+  var box = document.getElementById('shareBox');
+  var r = shareDec(box ? box.value : '');
+  if(r.err){ shareSetStatus(r.err, true); toast(r.err); return; }
+  var obj = r.obj;
+  var mm = shareBuildChanges(obj, 'merge');
+  var rp = shareBuildChanges(obj, 'replace');
+  var when = '';
+  try{
+    if(obj.ts){ var dt = new Date(Number(obj.ts)); when = (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + ' 에 내보낸 코드\n'; }
+  }catch(e){}
+  var body = when + sharePreview(obj)
+    + '\n\n합치기(권장): ' + (mm.changes.length ? mm.summary : '새로 합칠 기록 없음')
+    + '\n전체 덮어쓰기: ' + (rp.changes.length ? rp.summary : '지금 기기와 이미 같은 내용');
+  openModal({
+    title: '📥 점수 불러오기',
+    body: body,
+    ok: '합치기 (권장)',
+    alt: { label: '전체 덮어쓰기' },
+    onOk: function(){ shareCommit(obj, 'merge'); },
+    onAlt: function(){ shareCommit(obj, 'replace'); }
+  });
+}
+function shareStorageOk(){
+  try{ localStorage.setItem(PREFIX + '__probe', '1'); localStorage.removeItem(PREFIX + '__probe'); return true; }
+  catch(e){ return false; }
+}
+function doUndo(){
+  var l = undoList();
+  if(!l.length){ toast('되돌릴 동작이 없어요'); return; }
+  var e = l.pop();
+  saveUndoList(l);
+  for(var i=0;i<e.prev.length;i++){
+    var k = e.prev[i][0], v = e.prev[i][1];
+    if(v === null) lsDel(k); else lsSetRaw(k, v);
+  }
+  sound('undo');
+  renderAll();
+  toast('되돌렸어요 · ' + e.label);
+}
+
+/* =====================================================================
+   화면 이동
+   ===================================================================== */
+function setTab(tab){
+  if(tab !== 'live' && tab !== 'board' && tab !== 'plan') return;
+  S.tab = tab;
+  sSet('tab', tab);
+  S.editNames = false;
+  renderAll();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function setTeam(t){
+  if(TEAM_IDS.indexOf(t) < 0) return;
+  S.team = t;
+  sSet('team', t);
+  renderAll();
+}
+function setGame(g){
+  if(GAME_IDS.indexOf(g) < 0) return;
+  S.game = g;
+  sSet('game', g);
+  renderAll();
+}
+function jumpTo(t, g){
+  if(TEAM_IDS.indexOf(t) >= 0){ S.team = t; sSet('team', t); }
+  if(GAME_IDS.indexOf(g) >= 0){ S.game = g; sSet('game', g); }
+  S.tab = 'live'; sSet('tab', 'live');
+  S.editNames = false;
+  renderAll();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function toggleEditNames(){
+  S.editNames = !S.editNames;
+  renderAll();
+  if(S.editNames){
+    var inp = document.querySelector('#teamStrip .team-input');
+    if(inp){ try{ inp.focus(); }catch(e){} }
+  }
+}
+function setRot(half, round){
+  S.rotHalf = half === 2 ? 2 : 1;
+  S.rotRound = (round >= 1 && round <= 4) ? Math.floor(round) : 1;
+  sSet('rotHalf', S.rotHalf);
+  sSet('rotRound', S.rotRound);
+  renderPlan();
+}
+
+/* =====================================================================
+   그리기 — LIVE
+   ===================================================================== */
+function statusOf(t, g){
+  var c = getCell(t, g);
+  if(c.st === 'won') return { txt:(Number(c.banked) || 0) + '점', cls:'ok' };
+  if(c.st === 'busted') return { txt:'0점', cls:'bad' };
+  if(c.st === 'pending') return { txt:'성공!', cls:'pend' };
+  if(!isFresh(c)) return { txt:'진행중', cls:'play' };
+  return { txt:'미도전', cls:'none' };
+}
+function renderTeams(){
+  var host = document.getElementById('teamStrip');
+  var html = '';
+  for(var i=0;i<TEAM_IDS.length;i++){
+    var t = TEAM_IDS[i];
+    var active = (t === S.team);
+    var total = teamTotal(t);
+    var stt = statusOf(t, S.game);
+    var cls = 't' + t[1] + (active ? ' is-active' : '');
+    if(S.editNames){
+      html += '<div class="team ' + cls + '">'
+        + '<input class="team-input" type="text" data-field="name" data-team="' + t + '" maxlength="10" autocomplete="off" spellcheck="false" value="' + esc(nameOf(t)) + '" aria-label="' + TEAM_DEFAULT[t] + ' 팀 이름">'
+        + '<span class="team-score">' + total + '<small>점</small></span>'
+        + '<span class="team-sub">' + S.game + ' · ' + esc(stt.txt) + '</span>'
+        + '</div>';
+    } else {
+      html += '<button type="button" class="team ' + cls + '" data-act="team" data-team="' + t + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + esc(nameOf(t)) + ' 선택, 현재 ' + total + '점">'
+        + '<span class="team-band" data-name="' + t + '">' + esc(nameOf(t)) + '</span>'
+        + '<span class="team-score">' + total + '<small>점</small></span>'
+        + '<span class="team-sub">' + S.game + ' · ' + esc(stt.txt) + '</span>'
+        + '</button>';
+    }
+  }
+  host.innerHTML = html;
+}
+
+function renderChips(){
+  var host = document.getElementById('gameChips');
+  var html = '';
+  for(var i=0;i<GAMES.length;i++){
+    var p = GAMES[i];
+    var c = getCell(S.team, p.id);
+    var active = (p.id === S.game);
+    var st = '';
+    if(c.st === 'won') st = '<span class="chip-st ok" aria-hidden="true">✓</span>';
+    else if(c.st === 'busted') st = '<span class="chip-st bad" aria-hidden="true">✕</span>';
+    else if(c.st === 'pending' || !isFresh(c)) st = '<span class="chip-st play" aria-hidden="true"></span>';
+    html += '<button type="button" class="chip' + (active ? ' is-active' : '') + (c.st === 'won' ? ' is-won' : '') + '" data-act="game" data-game="' + p.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + p.id + ' ' + esc(p.name) + '">'
+      + '<span class="chip-l">' + p.id + '</span><span class="chip-n">' + esc(p.short) + '</span>' + st + '</button>';
+  }
+  host.innerHTML = html;
+  // 활성 칩을 가운데로
+  try{
+    var a = host.querySelector('.chip.is-active');
+    if(a && host.scrollWidth > host.clientWidth + 4){
+      var target = a.offsetLeft - (host.clientWidth - a.offsetWidth) / 2;
+      host.scrollTo({ left:Math.max(0, target), behavior:'smooth' });
+    }
+  }catch(e){}
+}
+
+function renderStage(){
+  var host = document.getElementById('stageCard');
+  var t = S.team, g = S.game, P = gameOf(g);
+  var c = getCell(t, g);
+  var PTS = ptsAll();
+  var left = c.cap - c.used;
+  var tname = nameOf(t);
+  var tcls = 't' + t[1];
+
+  /* 난이도 사다리 */
+  var lad = '';
+  for(var i=1;i<=3;i++){
+    var lc = '';
+    if(c.st === 'won') lc = i < c.pend ? 'is-pass' : (i === c.pend ? 'is-win' : '');
+    else if(c.st === 'busted') lc = i < c.stage ? 'is-pass' : (i === c.stage ? 'is-fail' : '');
+    else if(c.st === 'pending') lc = i < c.pend ? 'is-pass' : (i === c.pend ? 'is-now' : '');
+    else lc = i < c.stage ? 'is-pass' : (i === c.stage ? 'is-now' : '');
+    lad += '<li class="' + lc + '"><span class="lad-go">' + (lc === 'is-pass' ? '<i aria-hidden="true">✓</i>' : '') + i + 'GO</span><span class="lad-pt">' + PTS[i] + '점</span></li>';
+  }
+
+  /* 안내 배너 */
+  var bTag, bText, bSub;
+  if(c.st === 'play'){
+    bTag = c.stage + 'GO 미션';
+    bText = P.rules[c.stage - 1];
+    bSub = c.stage === 1 ? '1GO·2GO·3GO가 도전 기회를 함께 써요 · 성공·실패 모두 1회 차감' : '같은 도전 기회로 ' + c.stage + 'GO 도전 중 · 성공·실패 모두 1회 차감';
+  } else if(c.st === 'pending'){
+    bTag = c.pend + 'GO 성공!';
+    bText = 'STOP이면 지금 확정 · GO면 다음 난이도 도전!';
+    bSub = 'STOP = ' + PTS[c.pend] + '점 확정 · GO = ' + PTS[c.pend + 1] + '점 도전 (도전 기회 ' + left + '회 남음)';
+  } else if(c.st === 'won'){
+    bTag = c.pend === 3 ? '3GO 대박 성공!' : c.pend + 'GO 성공!';
+    bText = P.rules[c.pend - 1] + ' 완료!';
+    bSub = '도전 ' + c.used + '회 사용 · 남은 기회 ' + left + '회';
+  } else {
+    bTag = '도전 기회 소진';
+    bText = P.rules[c.stage - 1] + ' — 아쉽게 실패!';
+    bSub = '도전 ' + c.cap + '회를 모두 써서 ' + c.stage + 'GO에서 멈췄어요 · 이 게임은 0점, 다른 게임 점수는 그대로!';
+  }
+
+  /* 전구 10칸(+2) */
+  var bulbs = '';
+  for(var k=0;k<c.cap;k++){
+    var lit = k >= c.used;
+    var extra = k >= 10;
+    bulbs += '<i class="bulb' + (lit ? ' is-lit' : '') + (extra ? ' is-extra' : '') + '"><span>' + (k + 1) + '</span></i>';
+  }
+
+  /* 찬스 카드 */
+  var chUsed = chanceUsed(t) === 1;
+  var chHtml;
+  if(chUsed){
+    chHtml = '<div class="chance is-used">'
+      + '<div class="chance-info"><span class="chance-badge is-used">찬스 카드 <b>0/1</b></span>'
+      + '<span class="chance-desc">' + esc(tname) + ' 추가 도전권 ' + (c.cap === 12 ? '이 게임에 +2회 적용됨' : '사용 완료') + '</span></div>'
+      + '</div>';
+  } else if(c.st === 'won' || c.st === 'busted'){
+    chHtml = '<div class="chance">'
+      + '<div class="chance-info"><span class="chance-badge">찬스 카드 <b>1/1</b></span><span class="chance-desc">다음 게임에서 추가 도전권 +2회를 쓸 수 있어요</span></div>'
+      + '</div>';
+  } else {
+    chHtml = '<div class="chance">'
+      + '<div class="chance-info"><span class="chance-badge">찬스 카드 <b>1/1</b></span><span class="chance-desc">추가 도전권 +2회 · 조당 딱 1번</span></div>'
+      + '<button type="button" class="chance-btn" data-act="chance">+2회 쓰기</button>'
+      + '</div>';
+  }
+
+  /* 행동 영역 */
+  var actHtml;
+  if(c.st === 'play'){
+    var last = left === 1;
+    actHtml = '<div class="actions">'
+      + '<button type="button" class="act act-success" data-act="success"><span class="act-main">성공! <b>−1회</b></span><span class="act-sub">' + (last ? '성공 시 ' + PTS[c.stage] + '점 자동 확정' : c.stage + 'GO 성공 · 남은 기회 ' + (left - 1) + '회') + '</span></button>'
+      + '<button type="button" class="act act-fail' + (last ? ' is-last' : '') + '" data-act="fail"><span class="act-main">실패 <b>−1회</b></span><span class="act-sub">' + (last ? '마지막 기회! 실패하면 0점' : '남은 기회 ' + (left - 1) + '회') + '</span></button>'
+      + '</div>';
+  } else if(c.st === 'pending'){
+    actHtml = '<div class="actions">'
+      + '<button type="button" class="act act-stop" data-act="stop"><span class="act-word">STOP</span><span class="act-main">' + PTS[c.pend] + '점 확정</span><span class="act-sub">여기서 멈추고 받기</span></button>'
+      + '<button type="button" class="act act-go" data-act="go"><span class="act-word">GO</span><span class="act-main">' + (c.pend + 1) + 'GO 도전</span><span class="act-sub">다음 난이도 · ' + PTS[c.pend + 1] + '점</span></button>'
+      + '</div>';
+  } else if(c.st === 'won'){
+    var jp = c.pend === 3;
+    actHtml = '<div class="result' + (jp ? ' jackpot' : '') + '">'
+      + '<div class="res-ribbon">' + (jp ? 'JACKPOT' : '획득 확정') + '</div>'
+      + '<div class="res-big"><b>' + (Number(c.banked) || 0) + '</b><span>점</span></div>'
+      + '<div class="res-sub">' + (jp ? '3GO까지 모두 성공! 대박 획득!' : c.pend + 'GO 성공 · ' + esc(tname) + ' ' + g + ' 부스') + '</div>'
+      + '<div class="res-acts"><button type="button" class="btn-jump" data-act="next-booth">다음 부스 ' + nextGame(g) + '로 →</button>'
+      + '<button type="button" class="btn-ghost2" data-act="retry">다시 하기</button></div>'
+      + '</div>';
+  } else {
+    actHtml = '<div class="result busted">'
+      + '<div class="res-ribbon">도전 기회 소진</div>'
+      + '<div class="res-big"><b>0</b><span>점</span></div>'
+      + '<div class="res-sub">' + esc(tname) + ' ' + g + ' 기록 초기화 · 다른 게임 점수는 그대로</div>'
+      + '<div class="res-acts"><button type="button" class="btn-jump" data-act="next-booth">다음 부스 ' + nextGame(g) + '로 →</button>'
+      + '<button type="button" class="btn-ghost2" data-act="retry">다시 하기</button></div>'
+      + '</div>';
+  }
+
+  /* 되돌리기 / 기록 지우기 */
+  var u = undoTop();
+  var showWipe = (c.st === 'play' && !isFresh(c)) || c.st === 'pending';
+  var foot = '<footer class="sc-foot">'
+    + '<button type="button" class="undo" data-act="undo"' + (u ? '' : ' disabled') + '>' + undoInnerHtml(u) + '</button>'
+    + (showWipe ? '<button type="button" class="wipe" data-act="retry">기록 지우기</button>' : '')
+    + '</footer>';
+
+  host.dataset.st = c.st;
+  host.dataset.won = c.st === 'won' ? String(c.pend) : '';
+
+  var clipLinks = document.querySelectorAll('#clipBar a[data-clip]');
+  for(var ci=0;ci<clipLinks.length;ci++){
+    clipLinks[ci].hidden = (clipLinks[ci].getAttribute('data-clip') !== g);
+  }
+
+  var howHtml = '';
+  for(var hi=0;hi<P.how.length;hi++){
+    howHtml += '<li>' + esc(P.how[hi]) + '</li>';
+  }
+  var prepHtml = '<div class="prep-box">'
+    + '<div class="prep-row"><span class="prep-k">준비물 (1부스 기준)</span><p class="prep-v">' + esc(P.props) + '</p></div>'
+    + '<div class="prep-row"><span class="prep-k">게임 규칙</span><ul class="prep-list">' + howHtml + '</ul></div>'
+    + '</div>';
+
+  host.innerHTML = ''
+    + '<header class="sc-head">'
+    +   '<div class="sc-id">'
+    +     '<span class="sc-letter ' + tcls + '">' + g + '</span>'
+    +     '<div class="sc-ttl"><h2>' + esc(P.name) + '</h2>'
+    +     '<p class="sc-meta"><span class="who ' + tcls + '" data-name="' + t + '">' + esc(tname) + '</span><span>' + P.ep + '</span>' + (P.note ? '<span class="note">' + esc(P.note) + '</span>' : '') + '</p></div>'
+    +   '</div>'
+    + '</header>'
+    + '<div class="sc-grid">'
+    +   '<div class="sc-a">'
+    +     '<ol class="ladder" aria-label="난이도 단계: 1GO ' + PTS[1] + '점, 2GO ' + PTS[2] + '점, 3GO ' + PTS[3] + '점">' + lad + '</ol>'
+    +     '<div class="banner"><span class="b-tag">' + bTag + '</span><p class="b-text">' + esc(bText) + '</p><p class="b-sub">' + esc(bSub) + '</p></div>'
+    +     prepHtml
+    +   '</div>'
+    +   '<div class="sc-b">'
+    +     '<div class="att">'
+    +       '<div class="att-head"><span class="att-lbl">남은 도전 기회</span>'
+    +         '<span class="att-left"><b class="att-num' + (left <= 2 ? ' is-low' : '') + '">' + left + '</b><span class="att-cap">/ ' + c.cap + '</span></span></div>'
+    +       '<div class="bulbs" aria-hidden="true">' + bulbs + '</div>'
+    +       '<p class="att-foot">1GO·2GO·3GO가 함께 쓰는 도전 기회 ' + c.cap + '회' + (c.cap === 12 ? ' · 11~12번은 찬스 +2회' : '') + '</p>'
+    +     '</div>'
+    +     chHtml
+    +     actHtml
+    +   '</div>'
+    + '</div>'
+    + foot;
+}
+
+/* =====================================================================
+   그리기 — 순위·기록
+   ===================================================================== */
+function initBoard(){
+  var host = document.getElementById('editList');
+  var h = '';
+  for(var i=0;i<TEAM_IDS.length;i++){
+    var t = TEAM_IDS[i];
+    h += '<div class="edit-row t' + t[1] + '">'
+      + '<div class="edit-top">'
+      +   '<span class="edit-chip" aria-hidden="true">' + t[1] + '</span>'
+      +   '<input class="name-input" type="text" data-field="name" data-team="' + t + '" maxlength="10" autocomplete="off" spellcheck="false" aria-label="' + TEAM_DEFAULT[t] + ' 팀 이름">'
+      +   '<span class="bonus-val" data-bonus="' + t + '"></span>'
+      + '</div>'
+      + '<div class="bonus-btns">'
+      +   '<button type="button" class="bonus-btn minus" data-act="bonus" data-team="' + t + '" data-delta="-1">−1</button>'
+      +   '<button type="button" class="bonus-btn plus" data-act="bonus" data-team="' + t + '" data-delta="1">+1</button>'
+      +   '<button type="button" class="bonus-btn plus" data-act="bonus" data-team="' + t + '" data-delta="5">+5</button>'
+      + '</div></div>';
+  }
+  host.innerHTML = h;
+}
+function renderBoard(){
+  var P = ptsAll();
+
+  /* 순위 */
+  var rows = TEAM_IDS.map(function(t){
+    return { t:t, name:nameOf(t), total:teamTotal(t), bonus:bonusOf(t), wins:wonList(t) };
+  });
+  rows.sort(function(a, b){
+    if(b.total !== a.total) return b.total - a.total;
+    return TEAM_IDS.indexOf(a.t) - TEAM_IDS.indexOf(b.t);
+  });
+  var anyScore = false;
+  for(var z=0;z<rows.length;z++){ if(rows[z].total > 0) anyScore = true; }
+  var leadHtml = '';
+  for(var i=0;i<rows.length;i++){
+    var r = rows[i];
+    var rank = 1;
+    for(var j=0;j<rows.length;j++){ if(rows[j].total > r.total) rank++; }
+    if(!anyScore) rank = i + 1;
+    var tied = anyScore && rows.filter(function(x){ return x.total === r.total; }).length > 1;
+    var cls = 't' + r.t[1] + (rank === 1 && anyScore ? ' is-top' : '');
+    var detail = r.wins.length ? r.wins.map(function(w){ return w.g + ' ' + w.pts + '점'; }).join(' · ') : '아직 획득한 게임이 없어요';
+    leadHtml += '<li class="lead-row ' + cls + '">'
+      + '<span class="lead-rank">' + rank + '</span>'
+      + '<div class="lead-main">'
+      +   '<div class="lead-name"><span data-name="' + r.t + '">' + esc(r.name) + '</span>'
+      +     (tied ? '<span class="tie">공동 ' + rank + '위</span>' : '')
+      +     (r.bonus ? '<span class="lead-bonus">보너스 ' + (r.bonus > 0 ? '+' : '') + r.bonus + '</span>' : '')
+      +   '</div>'
+      +   '<div class="lead-detail">' + esc(detail) + '</div>'
+      + '</div>'
+      + '<div class="lead-total">' + r.total + '<small>점</small></div>'
+      + '</li>';
+  }
+  document.getElementById('leadList').innerHTML = leadHtml;
+
+  /* 4조 × 8게임 현황 */
+  var mxHtml = '';
+  for(var a=0;a<TEAM_IDS.length;a++){
+    var t = TEAM_IDS[a];
+    var cells = '';
+    for(var b=0;b<GAME_IDS.length;b++){
+      var g = GAME_IDS[b];
+      var c = getCell(t, g);
+      var ccls = 'cell', mid = '-', bot = '미도전';
+      if(c.st === 'won'){ ccls += ' st-won' + (c.pend === 3 ? ' st-3' : ''); mid = c.pend + 'GO'; bot = (Number(c.banked) || 0) + '점'; }
+      else if(c.st === 'busted'){ ccls += ' st-busted'; mid = '0점!'; bot = '도전 소진'; }
+      else if(c.st === 'pending'){ ccls += ' st-pending'; mid = '진행중'; bot = c.pend + 'GO 성공'; }
+      else if(!isFresh(c)){ ccls += ' st-play'; mid = '진행중'; bot = c.stage + 'GO · ' + (c.cap - c.used) + '남음'; }
+      if(t === S.team && g === S.game) ccls += ' is-live';
+      cells += '<button type="button" class="' + ccls + '" data-act="cell" data-team="' + t + '" data-game="' + g + '" aria-label="' + esc(nameOf(t)) + ' ' + g + ' ' + esc(gameOf(g).name) + ' — ' + mid + ' ' + bot + ' · 누르면 진행 화면으로">'
+        + '<span class="c-top"><b>' + g + '</b>' + esc(gameOf(g).tiny) + '</span>'
+        + '<span class="c-mid">' + esc(mid) + '</span>'
+        + '<span class="c-bot">' + esc(bot) + '</span>'
+        + '</button>';
+    }
+    mxHtml += '<div class="mx-team t' + t[1] + (t === S.team ? ' is-active' : '') + '">'
+      + '<div class="mx-head"><span class="mx-name"><i class="mx-dot" aria-hidden="true"></i><span data-name="' + t + '">' + esc(nameOf(t)) + '</span></span><span class="mx-total">' + teamTotal(t) + '<small>점</small></span></div>'
+      + '<div class="mx-cells">' + cells + '</div></div>';
+  }
+  document.getElementById('matrix').innerHTML = mxHtml;
+
+  /* 이름·보너스 입력칸 맞추기 */
+  var editHost = document.getElementById('editList');
+  for(var e=0;e<TEAM_IDS.length;e++){
+    var tt = TEAM_IDS[e];
+    var inp = editHost.querySelector('[data-field="name"][data-team="' + tt + '"]');
+    if(inp && document.activeElement !== inp && inp.value !== nameOf(tt)) inp.value = nameOf(tt);
+    var bv = editHost.querySelector('[data-bonus="' + tt + '"]');
+    if(bv) bv.textContent = '보너스 ' + (bonusOf(tt) > 0 ? '+' : '') + bonusOf(tt) + '점';
+  }
+  for(var s=1;s<=3;s++){
+    var pi = document.querySelector('.pts-input[data-stage="' + s + '"]');
+    if(pi && document.activeElement !== pi && pi.value !== String(P[s])) pi.value = P[s];
+  }
+  var rg = document.getElementById('resetGameBtn');
+  if(rg) rg.innerHTML = '현재 게임 기록 초기화 <small>' + S.game + '. ' + esc(gameOf(S.game).name) + ' (4개 조)</small>';
+  var bu = document.getElementById('boardUndo');
+  if(bu){
+    var ut = undoTop();
+    bu.disabled = !ut;
+    bu.innerHTML = undoInnerHtml(ut);
+  }
+}
+
+/* =====================================================================
+   그리기 — 진행표·순환
+   ===================================================================== */
+function buildTimeline(){
+  var ol = document.getElementById('timeline');
+  var h = '';
+  for(var i=0;i<SCHEDULE.length;i++){
+    var b = SCHEDULE[i];
+    h += '<li class="' + b.cls + '"><span class="tl-time">' + pad2(b.from) + '~' + pad2(b.to) + '분</span>'
+      + '<div class="tl-body"><b>' + b.title + '</b><span>' + b.desc + '</span></div></li>';
+  }
+  ol.innerHTML = h;
+}
+function renderPlan(){
+  var half = ROT[S.rotHalf];
+
+  var h1 = document.getElementById('rotHalf1'), h2 = document.getElementById('rotHalf2');
+  h1.classList.toggle('is-on', S.rotHalf === 1); h1.setAttribute('aria-pressed', S.rotHalf === 1 ? 'true' : 'false');
+  h2.classList.toggle('is-on', S.rotHalf === 2); h2.setAttribute('aria-pressed', S.rotHalf === 2 ? 'true' : 'false');
+
+  var chips = '';
+  for(var r=0;r<4;r++){
+    var rd = half.rounds[r];
+    var on = S.rotRound === r + 1;
+    chips += '<button type="button" class="round-chip' + (on ? ' is-on' : '') + '" data-act="rot-round" data-round="' + (r + 1) + '" aria-pressed="' + (on ? 'true' : 'false') + '">R' + (r + 1) + '<small>' + rd.s + '~' + rd.e + '분</small></button>';
+  }
+  document.getElementById('roundChips').innerHTML = chips;
+
+  var html = '<thead><tr><th scope="col"></th>';
+  for(var c=0;c<4;c++){
+    var onC = S.rotRound === c + 1;
+    html += '<th scope="col" class="' + (onC ? 'is-on' : '') + '">R' + (c + 1) + '<small>' + half.rounds[c].s + '~' + half.rounds[c].e + '분</small></th>';
+  }
+  html += '</tr></thead><tbody>';
+  for(var ti=0;ti<TEAM_IDS.length;ti++){
+    var t = TEAM_IDS[ti];
+    html += '<tr><th scope="row"><span class="rot-team t' + t[1] + '" data-name="' + t + '">' + esc(nameOf(t)) + '</span></th>';
+    for(var ci=0;ci<4;ci++){
+      var gi = (ti + ci) % 4;
+      var g = half.games[gi];
+      var live = (t === S.team && g === S.game);
+      html += '<td><button type="button" class="rot-cell' + (S.rotRound === ci + 1 ? ' is-col-on' : '') + (live ? ' is-live' : '') + '" data-act="rot-go" data-team="' + t + '" data-game="' + g + '" aria-label="R' + (ci + 1) + ' ' + esc(nameOf(t)) + ' ' + g + ' ' + esc(gameOf(g).name) + ' · 누르면 진행 화면으로">'
+        + '<b>' + g + '</b><span>' + esc(gameOf(g).tiny) + '</span></button></td>';
+    }
+    html += '</tr>';
+  }
+  html += '</tbody>';
+  document.getElementById('rotTable').innerHTML = html;
+
+  var note = document.getElementById('rotHalfNote');
+  if(note) note.textContent = half.label + ' · 라운드마다 9분 도전 + 2분 이동 (R1~R4)';
+
+  renderSw();
+}
+
+/* =====================================================================
+   부스 타이머 (sessionStorage)
+   ===================================================================== */
+var T = { dur:540000, remain:540000, endAt:0, running:false, ended:false };
+function loadTimer(){
+  var v = sGet('timer', null);
+  if(v && typeof v === 'object'){
+    var d = Number(v.dur); T.dur = (d >= 1000 && d <= 3600000) ? d : 540000;
+    T.running = !!v.running;
+    T.endAt = Number(v.endAt) || 0;
+    T.ended = !!v.ended;
+    var rm = Number(v.remain); T.remain = isFinite(rm) ? Math.max(0, Math.min(T.dur, rm)) : T.dur;
+    if(T.running){
+      var left = T.endAt - Date.now();
+      if(left <= 0){ T.running = false; T.ended = true; T.remain = 0; }
+      else T.remain = left;
+    }
+  }
+}
+function saveTimer(){ sSet('timer', { dur:T.dur, remain:T.remain, endAt:T.endAt, running:T.running, ended:T.ended }); }
+function fmtClock(ms){
+  ms = Math.max(0, ms);
+  var sec = Math.ceil(ms / 1000);
+  return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+}
+function durLabel(ms){ return ms === 120000 ? '이동 2분' : ms === 540000 ? '부스 9분' : ms === 60000 ? '1분' : Math.round(ms / 60000) + '분'; }
+function renderTimer(){
+  var d = document.getElementById('timerDigits');
+  var card = document.getElementById('timerCard');
+  var tg = document.getElementById('timerToggle');
+  var note = document.getElementById('timerNote');
+  if(!d) return;
+  d.textContent = T.ended ? '00:00' : fmtClock(T.remain);
+  card.classList.toggle('is-run', T.running && !T.ended);
+  card.classList.toggle('is-ended', T.ended);
+  card.classList.toggle('is-low', !T.ended && T.running && T.remain <= 10000);
+  tg.textContent = T.running ? '일시정지' : (T.ended ? '다시 시작' : (T.remain < T.dur ? '계속' : '시작'));
+  tg.classList.toggle('is-pause', T.running);
+  var ps = document.querySelectorAll('.preset');
+  for(var i=0;i<ps.length;i++) ps[i].classList.toggle('is-on', Number(ps[i].dataset.ms) === T.dur);
+  if(T.ended) note.textContent = '시간 종료! 다음 순서로 넘어가세요';
+  else if(T.running) note.textContent = durLabel(T.dur) + ' 타이머 진행 중';
+  else if(T.remain < T.dur) note.textContent = '일시정지됨 · 계속을 누르면 이어서 흘러요';
+  else note.textContent = durLabel(T.dur) + ' 타이머 · 시작을 누르세요';
+}
+function timerToggle(){
+  if(T.running){
+    T.remain = Math.max(0, T.endAt - Date.now());
+    T.running = false;
+    if(T.remain <= 0){ T.remain = 0; T.ended = true; }
+  } else {
+    if(T.remain <= 0 || T.ended){ T.remain = T.dur; T.ended = false; }
+    T.endAt = Date.now() + T.remain;
+    T.running = true;
+  }
+  saveTimer(); renderTimer(); sound('click');
+}
+function timerReset(){
+  T.running = false; T.ended = false; T.remain = T.dur; T.endAt = 0;
+  saveTimer(); renderTimer();
+}
+function timerPreset(ms){
+  if(!(ms >= 1000 && ms <= 3600000)) return;
+  T.dur = ms; T.remain = ms; T.running = false; T.ended = false; T.endAt = 0;
+  saveTimer(); renderTimer(); sound('click');
+}
+function tickTimer(){
+  if(!T.running) return;
+  var left = T.endAt - Date.now();
+  if(left <= 0){
+    T.running = false; T.ended = true; T.remain = 0;
+    saveTimer(); renderTimer(); sound('bell');
+    toast('부스 타이머 종료! 다음 순서로 이동하세요');
+    return;
+  }
+  T.remain = left;
+  var d = document.getElementById('timerDigits');
+  if(d) d.textContent = fmtClock(left);
+  var card = document.getElementById('timerCard');
+  if(card) card.classList.toggle('is-low', left <= 10000);
+}
+
+/* =====================================================================
+   스톱워치 10초 맞추기 (sessionStorage)
+   ===================================================================== */
+var W = { running:false, startedAt:0, result:null, visible:false };
+function loadSw(){
+  var v = sGet('sw', null);
+  if(v && typeof v === 'object'){
+    W.running = !!v.running;
+    W.startedAt = Number(v.startedAt) || 0;
+    W.result = (typeof v.result === 'number' && isFinite(v.result)) ? v.result : null;
+    W.visible = !!v.visible;
+    if(W.running && !W.startedAt) W.running = false;
+  }
+}
+function saveSw(){ sSet('sw', W); }
+function swElapsed(){ return Math.max(0, (Date.now() - W.startedAt) / 1000); }
+function swFmt(sec){ return sec.toFixed(2); }
+function swRating(res){
+  var d = Math.abs(res - 10);
+  if(d <= 0.1) return { txt:'완벽! 0.1초 이내', good:true };
+  if(d <= 0.3) return { txt:'아주 좋아요!', good:true };
+  if(d <= 0.8) return { txt:'괜찮아요!', good:true };
+  if(d <= 2) return { txt:'조금 아쉬워요', good:false };
+  return { txt:'다시 도전!', good:false };
+}
+function renderSw(){
+  var d = document.getElementById('swDisplay');
+  if(!d) return;
+  var sub = document.getElementById('swSub');
+  var main = document.getElementById('swMain');
+  var vis = document.getElementById('swVis');
+  vis.setAttribute('aria-checked', W.visible ? 'true' : 'false');
+  d.classList.remove('is-good', 'is-hide');
+  if(W.running){
+    main.textContent = '멈춤!';
+    main.classList.add('is-stop');
+    main.dataset.act = 'sw-stop';
+    if(W.visible){
+      d.textContent = swFmt(swElapsed());
+      sub.textContent = '진행 중 · 10.00초라고 느끼면 멈춤!';
+    } else {
+      d.textContent = '??.??';
+      d.classList.add('is-hide');
+      sub.textContent = '시간을 숨겼어요 · 10.00초라고 느끼면 멈춤!';
+    }
+  } else if(W.result !== null){
+    var r = swRating(W.result);
+    var diff = Math.abs(W.result - 10);
+    d.textContent = swFmt(W.result);
+    if(r.good) d.classList.add('is-good');
+    var diffTxt = diff < 0.005 ? '10.00초와 딱 맞음!' : ('10.00초보다 ' + diff.toFixed(2) + '초 ' + (W.result < 10 ? '빠름' : '늦음'));
+    sub.textContent = diffTxt + ' · ' + r.txt;
+    main.textContent = '다시 하기';
+    main.classList.remove('is-stop');
+    main.dataset.act = 'sw-start';
+  } else {
+    d.textContent = W.visible ? '0.00' : '??.??';
+    if(!W.visible) d.classList.add('is-hide');
+    sub.textContent = '시작을 누르면 시간이 흘러요';
+    main.textContent = '시작';
+    main.classList.remove('is-stop');
+    main.dataset.act = 'sw-start';
+  }
+}
+function swStart(){
+  W.running = true; W.startedAt = Date.now(); W.result = null;
+  saveSw(); renderSw(); sound('click');
+}
+function swStop(){
+  if(!W.running) return;
+  W.result = swElapsed();
+  W.running = false;
+  saveSw(); renderSw();
+  var r = swRating(W.result);
+  sound(r.good ? 'success' : 'fail');
+}
+function swReset(){
+  W.running = false; W.startedAt = 0; W.result = null;
+  saveSw(); renderSw();
+}
+function swToggleVis(){
+  W.visible = !W.visible;
+  saveSw(); renderSw();
+  sound('click');
+}
+function tickSw(){
+  if(W.running && W.visible){
+    var d = document.getElementById('swDisplay');
+    if(d) d.textContent = swFmt(swElapsed());
+  }
+}
+
+/* =====================================================================
+   전체 그리기
+   ===================================================================== */
+function syncTabs(){
+  var views = ['live','board','plan'];
+  for(var i=0;i<views.length;i++){
+    var v = document.getElementById('view-' + views[i]);
+    v.classList.toggle('active', S.tab === views[i]);
+  }
+  var btns = document.querySelectorAll('.tab');
+  for(var b=0;b<btns.length;b++){
+    var on = btns[b].dataset.tab === S.tab;
+    btns[b].classList.toggle('is-on', on);
+    btns[b].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+}
+function renderAll(){
+  syncTabs();
+  if(S.tab === 'live'){ renderTeams(); renderChips(); renderStage(); }
+  else if(S.tab === 'board'){ renderBoard(); }
+  else { renderPlan(); }
+  renderTimer();
+  renderSoundBtn();
+  var eb = document.getElementById('editNamesBtn');
+  if(eb){
+    eb.textContent = S.editNames ? '편집 끝내기' : '팀 이름 편집';
+    eb.setAttribute('aria-pressed', S.editNames ? 'true' : 'false');
+  }
+  var m3 = document.getElementById('mast3go');
+  if(m3) m3.textContent = ptsAll()[3];
+}
+
+/* =====================================================================
+   효과: 컨페티 · 흔들기
+   ===================================================================== */
+var confettiTimer = 0;
+function fireConfetti(){
+  var wrap = document.getElementById('confetti');
+  if(!wrap) return;
+  try{ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  wrap.innerHTML = '';
+  var colors = ['#FFC43D','#0E9F6E','#E5484D','#3B6FF6','#E0457B','#7C3AED','#34D399'];
+  for(var i=0;i<64;i++){
+    var p = document.createElement('i');
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = (Math.random() * 0.25) + 's';
+    p.style.animationDuration = (1.3 + Math.random() * 1.3) + 's';
+    p.style.setProperty('--x', (Math.random() * 180 - 90) + 'px');
+    p.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+    p.style.width = (7 + Math.random() * 8) + 'px';
+    p.style.height = (10 + Math.random() * 12) + 'px';
+    wrap.appendChild(p);
+  }
+  clearTimeout(confettiTimer);
+  confettiTimer = setTimeout(function(){ wrap.innerHTML = ''; }, 3400);
+}
+function shakeStage(){
+  var sc = document.getElementById('stageCard');
+  if(!sc) return;
+  sc.classList.remove('shake');
+  void sc.offsetWidth;
+  sc.classList.add('shake');
+  setTimeout(function(){ sc.classList.remove('shake'); }, 800);
+}
+
+/* =====================================================================
+   이벤트 연결 (문서 위임)
+   ===================================================================== */
+document.addEventListener('click', function(ev){
+  var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if(!el) return;
+  var act = el.dataset.act;
+  if(act === 'tab') setTab(el.dataset.tab);
+  else if(act === 'team') setTeam(el.dataset.team);
+  else if(act === 'game') setGame(el.dataset.game);
+  else if(act === 'toggle-edit-names') toggleEditNames();
+  else if(act === 'success') doSuccess();
+  else if(act === 'fail') doFail();
+  else if(act === 'stop') doStop();
+  else if(act === 'go') doGo();
+  else if(act === 'chance') askChance();
+  else if(act === 'retry') askRetry();
+  else if(act === 'next-booth') nextBooth();
+  else if(act === 'undo') doUndo();
+  else if(act === 'timer-toggle') timerToggle();
+  else if(act === 'timer-reset') timerReset();
+  else if(act === 'timer-preset') timerPreset(Number(el.dataset.ms));
+  else if(act === 'sound-toggle') toggleSound();
+  else if(act === 'cell') jumpTo(el.dataset.team, el.dataset.game);
+  else if(act === 'rot-go') jumpTo(el.dataset.team, el.dataset.game);
+  else if(act === 'bonus') addBonus(el.dataset.team, Number(el.dataset.delta));
+  else if(act === 'reset-game') askResetGame();
+  else if(act === 'reset-all') askResetAll();
+  else if(act === 'rot-half') setRot(Number(el.dataset.half), S.rotRound);
+  else if(act === 'rot-round') setRot(S.rotHalf, Number(el.dataset.round));
+  else if(act === 'sw-start') swStart();
+  else if(act === 'sw-stop') swStop();
+  else if(act === 'sw-reset') swReset();
+  else if(act === 'sw-vis') swToggleVis();
+  else if(act === 'share-export') shareExport();
+  else if(act === 'share-file') shareDownload();
+  else if(act === 'share-import') shareImportPreview();
+  else if(act === 'modal-alt') confirmModalAlt();
+  else if(act === 'modal-ok') confirmModal();
+  else if(act === 'modal-cancel') closeModal();
+});
+
+document.addEventListener('input', function(ev){
+  var el = ev.target;
+  if(!el || !el.dataset) return;
+  if(el.dataset.field === 'name'){
+    var t = el.dataset.team;
+    var v = String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 10);
+    if(v) lsSet(nameKey(t), v); else lsDel(nameKey(t));
+    var nodes = document.querySelectorAll('[data-name="' + t + '"]');
+    for(var i=0;i<nodes.length;i++) nodes[i].textContent = v || TEAM_DEFAULT[t];
+  }
+});
+
+document.addEventListener('change', function(ev){
+  var el = ev.target;
+  if(!el || !el.dataset) return;
+  if(el.dataset.field === 'name'){
+    var t = el.dataset.team;
+    var v = String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 10);
+    if(v) lsSet(nameKey(t), v); else lsDel(nameKey(t));
+    el.value = nameOf(t);
+    var nodes = document.querySelectorAll('[data-name="' + t + '"]');
+    for(var i=0;i<nodes.length;i++) nodes[i].textContent = nameOf(t);
+  } else if(el.dataset.field === 'pts'){
+    var st = Number(el.dataset.stage);
+    if(st < 1 || st > 3) return;
+    var digits = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 3);
+    var n = digits === '' ? DEF_PTS[st] : Math.max(0, Math.min(999, parseInt(digits, 10)));
+    lsSet(ptsKey(st), n);
+    el.value = String(n);
+    renderAll();
+  }
+});
+
+document.addEventListener('keydown', function(ev){
+  if(ev.key === 'Escape'){
+    var m = document.getElementById('modal');
+    if(m && !m.hidden) closeModal();
+  }
+});
+
+/* =====================================================================
+   시작 — 읽기만 하고, 페이지가 열릴 때는 아무것도 저장하지 않는다
+   ===================================================================== */
+function init(){
+  buildTimeline();
+  initBoard();
+  loadTimer();
+  loadSw();
+  renderAll();
+  renderSw();
+  if(!shareStorageOk()) shareSetStatus('이 브라우저는 저장이 막혀 있어 새로고침하면 기록이 사라질 수 있어요. 공유 코드로 꼭 백업해 두세요.', true);
+  setInterval(function(){ tickTimer(); tickSw(); }, 120);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
