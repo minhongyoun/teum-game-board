@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3B1D70">
 <title>틈만나면 초등부 진행기</title>
+<!-- 미니앱과 같은 폰트(이름 지정): Pickle 미니앱은 앱이 내려주는 폰트를 쓰고, GitHub Pages 같은 일반 브라우저에서는 같은 폰트를 아래에서 불러와 똑같이 보여 줍니다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Black+Han+Sans&family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script>
 (function(){
   function applyWide(){
@@ -176,7 +181,8 @@ p,h1,h2,h3,ol,ul{margin:0;padding:0}
 .view.active{display:block;animation:viewIn .18s ease-out}
 @keyframes viewIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){
-  .view.active,.stage-card.shake,.result.jackpot,.result.jackpot *{animation:none !important}
+  .view.active,.stage-card.shake,.result.jackpot,.result.jackpot *,.rcard.is-revealed .rcard-front.is-lucky{animation:none !important}
+  .rcard-in,.reveal-note,.reveal-ok{transition:none !important}
 }
 .card{background:var(--card);border:3px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--shadow);padding:14px}
 .card h2{font-family:var(--f-jua);font-weight:400;font-size:19px;line-height:1.25}
@@ -224,6 +230,7 @@ p,h1,h2,h3,ol,ul{margin:0;padding:0}
 .chip-st.bad{color:var(--fail-text)}
 .chip.is-active .chip-st.ok,.chip.is-active .chip-st.bad{color:var(--on-ink)}
 .chip-st.play{width:8px;height:8px;border-radius:50%;background:var(--stop-strong);box-shadow:0 0 0 2px var(--stop-soft)}
+.chip-card{display:inline-grid;place-items:center;font-size:12px;line-height:1;flex:none}
 
 /* ============ LIVE: 배치 ============ */
 .live-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -274,6 +281,16 @@ html[data-wide] .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .guide-sec{font-size:12px;font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all}
 .guide-sec b{color:var(--ink-2);font-weight:800;margin-right:4px}
 .guide-stages{font-size:11.5px;font-weight:700;color:var(--go-ink);line-height:1.4;word-break:keep-all}
+/* 찬스카드 안내 (진행표·순환 탭) */
+.area-cards{grid-column:1 / -1}
+.cg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+html[data-wide] .cg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-card{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card-2);display:flex;flex-direction:column;gap:5px;min-width:0}
+.cg-ttl{font-family:var(--f-jua);font-weight:400;font-size:15px;line-height:1.25;color:var(--ink)}
+.cg-ttl b{font-family:var(--f-num);font-weight:800;font-size:18px;margin-right:3px;color:var(--ink)}
+.cg-row{display:flex;align-items:flex-start;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.42;word-break:keep-all}
+.cg-tag{flex:none;display:inline-block;font-family:var(--f-jua);font-size:11px;line-height:1.35;padding:1px 7px 2px;border-radius:999px;color:#fff;background:var(--go);white-space:nowrap}
+.cg-tag.is-unlucky{background:var(--fail)}
 
 .ladder{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .ladder li{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card-2);color:var(--ink-3);line-height:1.05}
@@ -289,6 +306,9 @@ html[data-wide] .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .b-tag{display:inline-block;font-family:var(--f-jua);font-size:13px;line-height:1.3;padding:3px 10px 4px;border-radius:999px;background:var(--ink);color:var(--on-ink)}
 .b-text{font-family:var(--f-jua);font-size:19px;line-height:1.28;margin-top:6px;color:var(--ink)}
 .b-sub{font-size:12px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.b-card{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding-top:7px;border-top:2px dashed var(--line);font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;word-break:keep-all}
+.b-card b{flex:none;font-family:var(--f-jua);font-weight:400;font-size:12px;line-height:1.35;padding:1px 8px 2px;border-radius:999px;color:#fff;background:var(--go)}
+.b-card.is-unlucky b{background:var(--fail)}
 .stage-card[data-st="pending"] .banner{background:var(--go-soft);border:2px solid var(--go)}
 .stage-card[data-st="pending"] .b-tag{background:var(--go);color:#fff}
 .stage-card[data-st="pending"] .b-sub{color:var(--go-text)}
@@ -328,6 +348,17 @@ html[data-wide] .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chance-desc{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chance-btn{flex:none;min-height:44px;padding:0 13px;border-radius:999px;background:var(--stop);color:var(--stop-ink);border:2px solid var(--edge);font-family:var(--f-jua);font-size:14px;box-shadow:0 4px 0 var(--shadow);white-space:nowrap}
 .chance-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+/* 찬스카드 뽑은 뒤 — 럭키(에메랄드·골드) / 언럭키(코랄·퍼플). 미니앱 팔레트 변수만 사용 */
+.chance.is-drawn{align-items:flex-start;justify-content:space-between;border-style:solid;padding:9px 10px 10px 12px}
+.chance.is-lucky{background:linear-gradient(160deg,var(--stop-soft) 0%,var(--card) 55%,var(--go-soft) 100%);border:2px solid var(--go)}
+.chance.is-unlucky{background:linear-gradient(160deg,var(--fail-soft) 0%,var(--card) 55%,var(--t3s) 100%);border:2px solid var(--t3)}
+.chance.is-drawn .chance-info{gap:3px;flex:1}
+.chance-kind{display:inline-block;align-self:flex-start;font-family:var(--f-black);font-weight:400;font-size:12px;letter-spacing:.05em;line-height:1.3;padding:3px 10px 4px;border-radius:999px;color:#fff;background:var(--go)}
+.chance.is-unlucky .chance-kind{background:var(--fail)}
+.chance-title{font-family:var(--f-jua);font-weight:400;font-size:16px;line-height:1.25;color:var(--ink);word-break:keep-all}
+.chance.is-drawn .chance-desc{white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;font-weight:600;line-height:1.42;word-break:keep-all}
+.chance-lock{flex:none;align-self:center;font-family:var(--f-jua);font-size:12px;line-height:1.3;padding:5px 9px 6px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.chance-lock b{font-family:var(--f-num);font-weight:800;font-size:17px;margin-left:2px;color:var(--ink)}
 
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:94px;padding:8px 5px;border-radius:20px;border:3px solid var(--edge);color:#fff;box-shadow:0 6px 0 var(--shadow);line-height:1.1;text-align:center;transition:transform .07s,box-shadow .07s}
@@ -580,6 +611,36 @@ html[data-wide] .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .modal.has-alt #modalBody{white-space:pre-line;font-size:13px;text-align:left;max-height:46vh;overflow:auto}
 .modal-cancel:active,.modal-ok:active,.modal-alt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
 
+/* ============ 찬스카드 공개 모달 (뒤집기 연출) ============ */
+.reveal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:18px}
+.reveal-back{position:absolute;inset:0;background:rgba(18,10,40,.66)}
+.reveal-box{position:relative;width:min(100%,340px);perspective:1200px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rcard{position:relative;width:100%;aspect-ratio:3/3.5}
+.rcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.72,.25,1.06);transform:rotateY(0deg)}
+.rcard.is-open .rcard-in{transform:rotateY(180deg)}
+.rcard-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:20px 18px;border-radius:24px;border:3px solid var(--edge);box-shadow:0 7px 0 var(--shadow);text-align:center;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rcard-back{background:linear-gradient(135deg,#35186A 0%,#5A2A9A 55%,#7A37B5 100%);color:#FFF6E2}
+.rcard-back::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px 160px at 20% 0%,rgba(255,214,107,.4),transparent 70%),radial-gradient(240px 160px at 90% 100%,rgba(47,191,143,.3),transparent 70%)}
+.rcard-back::after{content:"";position:absolute;left:18px;right:18px;bottom:14px;height:8px;border-radius:4px;background:radial-gradient(circle at 8px 4px,#FFD66B 2.4px,rgba(255,214,107,.3) 3px,transparent 3.6px) 0 0/16px 8px repeat-x}
+.rv-pip{position:relative;font-size:62px;line-height:1}
+.rv-kick{position:relative;font-family:var(--f-jua);font-weight:400;font-size:26px;line-height:1.2;color:#FFD66B}
+.rv-sub{position:relative;font-family:var(--f-num);font-weight:800;font-size:20px;letter-spacing:.08em;color:#E7DBFF}
+.rcard-front{transform:rotateY(180deg);background:var(--card)}
+.rcard-front.is-lucky{border-color:var(--go);box-shadow:0 7px 0 var(--go-strong);background:linear-gradient(165deg,var(--stop-soft) 0%,var(--card) 52%,var(--go-soft) 100%)}
+.rcard-front.is-unlucky{border-color:var(--t3);box-shadow:0 7px 0 var(--t3t);background:linear-gradient(165deg,var(--fail-soft) 0%,var(--card) 52%,var(--t3s) 100%)}
+.rf-kick{display:inline-block;font-family:var(--f-black);font-weight:400;font-size:14px;letter-spacing:.07em;line-height:1.3;padding:5px 15px 6px;border-radius:999px;background:var(--go);color:#fff}
+.rcard-front.is-unlucky .rf-kick{background:var(--fail)}
+.rf-ttl{font-family:var(--f-jua);font-weight:400;font-size:27px;line-height:1.22;color:var(--ink);word-break:keep-all}
+.rf-desc{font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.rf-meta{font-size:11.5px;font-weight:800;color:var(--ink-3);line-height:1.3}
+.rcard.is-revealed .rcard-front.is-lucky{animation:rcGlow .9s ease-in-out 2 alternate}
+@keyframes rcGlow{from{box-shadow:0 7px 0 var(--go-strong)}to{box-shadow:0 7px 0 var(--go-strong),0 0 0 6px rgba(255,196,61,.5)}}
+.reveal-note{min-height:20px;font-size:13px;font-weight:700;color:#FFF6E2;text-align:center;line-height:1.4;opacity:0;transition:opacity .25s;word-break:keep-all;padding:5px 14px 6px;border-radius:999px;background:rgba(18,10,40,.72)}
+.reveal-ok{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--edge);box-shadow:0 4px 0 var(--shadow);font-family:var(--f-jua);font-weight:400;font-size:19px;background:var(--stop);color:var(--stop-ink);opacity:0;transition:opacity .25s}
+.reveal-ok:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.reveal.is-revealed .reveal-note,.reveal.is-revealed .reveal-ok{opacity:1}
+html[data-wide] .reveal-box{width:min(100%,380px)}
+
 .confetti{position:fixed;inset:0;z-index:85;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-24px;display:block;border-radius:2px;opacity:.96;animation-name:confFall;animation-timing-function:cubic-bezier(.2,.6,.4,1);animation-fill-mode:forwards}
 @keyframes confFall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--x),112vh,0) rotate(var(--r));opacity:.85}}
@@ -719,6 +780,7 @@ html[data-wide] .tl-time{font-size:21px;min-width:96px}
   html[data-wide] .chance-badge{font-size:14px}
   html[data-wide] .chance-desc{font-size:11.5px}
   html[data-wide] .chance-btn{min-height:44px;font-size:14px;padding:0 13px}
+  html[data-wide] .chance.is-drawn .chance-desc{font-size:11.5px}
   html[data-wide] .actions{gap:12px}
   html[data-wide] .act{min-height:80px;border-radius:18px}
   html[data-wide] .act-main{font-size:30px}
@@ -801,12 +863,13 @@ html[data-wide] .tl-time{font-size:21px;min-width:96px}
         </section>
 
         <section class="card howto" aria-label="게임 규칙 요약">
-          <h2>틈만나면 규칙 4줄</h2>
+          <h2>틈만나면 규칙 5줄</h2>
           <ol>
             <li><b>1</b><span>도전 기회 <em>10회</em>를 <em>1GO → 2GO → 3GO</em>가 함께 써요.</span></li>
             <li><b>2</b><span>도전 1회마다 <em>성공·실패 모두</em> 기회가 1회 줄어요.</span></li>
             <li><b>3</b><span><em class="go-w">성공!</em> 하면 <em class="stop-w">STOP</em>(지금 점수 확정) 또는 <em class="go-w">GO</em>(다음 난이도 도전)를 고르고, 0회가 되면 <em class="fail-w">이 게임 점수 0점 초기화!</em></span></li>
             <li><b>4</b><span><em class="go-w">3GO</em>까지 성공하면 대박! <em>3GO 점수</em>를 확정 획득해요.</span></li>
+            <li><b>5</b><span><em>찬스카드</em>는 조 × 게임마다 <em>딱 1번</em> 뽑아요. <em class="go-w">럭키</em>(어드밴티지) 또는 <em class="fail-w">언럭키</em>(디스어드밴티지)가 50:50으로 나와요.</span></li>
           </ol>
         </section>
       </aside>
@@ -899,6 +962,12 @@ html[data-wide] .tl-time{font-size:21px;min-width:96px}
         </button>
       </section>
 
+      <section class="card area-cards" id="chanceGuide">
+        <h2>🎲 찬스카드 안내 <span class="h2sub">조 × 게임마다 딱 1번 · 럭키/언럭키 50:50</span></h2>
+        <p class="hint">진행 화면에서 <b>🎲 찬스카드 뽑기</b>를 누르면 <b>럭키 카드</b>(어드밴티지 · 에메랄드/골드) 또는 <b>언럭키 카드</b>(디스어드밴티지 · 코랄/퍼플)가 50:50으로 공개돼요. 한 조가 같은 게임에서 두 번은 뽑을 수 없고, 뽑은 카드는 진행 화면과 배너에 계속 표시돼요. 도전 기회 변동 카드(+2회 / −1회)는 이 게임의 도전 기회에 바로 반영되고, 잘못 뽑았으면 <b>되돌리기</b>로 복구할 수 있어요.</p>
+        <div class="cg-grid" id="chanceGuideGrid"></div>
+      </section>
+
       <section class="card area-guides" id="gameGuides">
         <h2>전체 게임 준비물 · 규칙 · 영상 <span class="h2sub">부스별 1조(4~5명) 기준</span></h2>
         <div class="guide-grid">
@@ -987,6 +1056,24 @@ html[data-wide] .tl-time{font-size:21px;min-width:96px}
   </div>
 </div>
 
+<div class="reveal" id="cardReveal" hidden>
+  <div class="reveal-back" data-act="card-close"></div>
+  <div class="reveal-box" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+    <div class="rcard" id="rcard">
+      <div class="rcard-in">
+        <div class="rcard-face rcard-back" aria-hidden="true">
+          <span class="rv-pip">🎲</span>
+          <span class="rv-kick">틈만나면 찬스카드</span>
+          <span class="rv-sub">LUCKY OR UNLUCKY?</span>
+        </div>
+        <div class="rcard-face rcard-front" id="rcardFront"></div>
+      </div>
+    </div>
+    <p class="reveal-note" id="revealNote"></p>
+    <button type="button" class="reveal-ok" id="revealOk" data-act="card-close" disabled>확인</button>
+  </div>
+</div>
+
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script>
@@ -1014,6 +1101,83 @@ var GAMES = [
 var GAME_BY = {};
 GAMES.forEach(function(p){ GAME_BY[p.id] = p; });
 var DEF_PTS = { 1:10, 2:25, 3:50 };
+
+/* =====================================================================
+   찬스카드 — 조 × 게임마다 딱 1번 뽑기, 럭키/언럭키 50:50
+   kind:'lucky'(어드밴티지) | 'unlucky'(디스어드밴티지) · cap 은 도전 기회 증감(±)
+   ===================================================================== */
+var BASE_CAP = 10;
+var MAX_CAP = 30;
+var GAME_CARDS = {
+  A: [
+    { id:'L1', kind:'lucky',   title:'큰 컵(보너스 컵) 1개 허용', desc:'큰 컵 하나를 따로 놓고, 큰 컵에 들어가도 1개로 인정해 줘요.' },
+    { id:'L2', kind:'lucky',   title:'반 발 앞에서 던지기', desc:'던지는 선을 반 발 앞으로 옮겨 조금 더 가까이에서 던져요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반 발 뒤에서 던지기', desc:'던지는 선을 반 발 뒤로 옮겨 조금 더 멀리서 던져요.' },
+    { id:'U2', kind:'unlucky', title:'비주력 손으로 1번 던지기', desc:'이번 도전 한 번은 반대 손으로 던져야 해요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  B: [
+    { id:'L1', kind:'lucky',   title:'물 양 자유 조절 찬스', desc:'물병마다 물 양을 자유롭게 조절해서 골라 써요.' },
+    { id:'L2', kind:'lucky',   title:'성공 기준 1개 완화', desc:'필요한 물병 수가 1개 줄어요 — 세우는 개수 기준이 1개 낮아져요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반대 손으로 세우기', desc:'이번 도전은 반대 손으로 물병을 돌려 세워요.' },
+    { id:'U2', kind:'unlucky', title:'앉아서 세우기', desc:'의자에 앉은 자세로 물병을 세워야 해요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  C: [
+    { id:'L1', kind:'lucky',   title:'목표 칸 1개 완화', desc:'옮겨야 하는 목표 줄(칸)이 1개 줄어요.' },
+    { id:'L2', kind:'lucky',   title:'한 뼘 앞에서 던지기', desc:'출발선에서 한 뼘 앞으로 나와서 톡 쳐요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반 발 뒤에서 던지기', desc:'출발선에서 반 발 뒤로 물러나 조금 더 멀리서 톡 쳐요.' },
+    { id:'U2', kind:'unlucky', title:'바운스 2번 이상 필수', desc:'탁구공이 달걀판에 2번 이상 튀어야 성공이에요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  D: [
+    { id:'L1', kind:'lucky',   title:'왕지우개 사용 찬스', desc:'가장 큰 지우개로 한 번 쏠 수 있어요.' },
+    { id:'L2', kind:'lucky',   title:'10cm 가까이에서 쏘기', desc:'표적에서 10cm 가까운 곳에서 쏘면 돼요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'미니 지우개 사용', desc:'이번 도전은 작은 미니 지우개로 쏘아야 해요.' },
+    { id:'U2', kind:'unlucky', title:'반대 손으로 쏘기', desc:'이번 도전은 반대 손으로 지우개를 튕겨요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  E: [
+    { id:'L1', kind:'lucky',   title:'2초만 버티면 성공', desc:'마지막에 2초만 버티면 성공이에요.' },
+    { id:'L2', kind:'lucky',   title:'큰 주사위 1개 바닥 허용', desc:'가장 큰 주사위 1개는 바닥에 둔 채로 쌓아도 돼요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반대 손 젓가락 사용', desc:'이번 도전은 반대 손에 젓가락을 쥐고 쌓아야 해요.' },
+    { id:'U2', kind:'unlucky', title:'5초 버티기', desc:'마지막에 5초를 버텨야 성공이에요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  F: [
+    { id:'L1', kind:'lucky',   title:'원하는 위치·각도 자유 조정', desc:'내 딱지를 놓을 위치와 각도를 원하는 대로 정해요.' },
+    { id:'L2', kind:'lucky',   title:'두꺼운 딱지 사용', desc:'두꺼운 딱지로 한 번 칠 수 있어요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'미니/얇은 딱지 사용', desc:'이번 도전은 얇은 미니 딱지로 쳐야 해요.' },
+    { id:'U2', kind:'unlucky', title:'반대 손으로 치기', desc:'이번 도전은 반대 손으로 딱지를 내려쳐요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  G: [
+    { id:'L1', kind:'lucky',   title:'반 발 앞에서 치기', desc:'타석을 반 발 앞으로 당겨 조금 더 가까이에서 쳐요.' },
+    { id:'L2', kind:'lucky',   title:'큰 폼볼 사용', desc:'더 큰 폼볼로 한 번 칠 수 있어요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반 발 뒤에서 치기', desc:'타석을 반 발 뒤로 물려 조금 더 멀리서 쳐요.' },
+    { id:'U2', kind:'unlucky', title:'반대 손으로 치기', desc:'이번 도전은 반대 손으로 쳐야 해요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ],
+  H: [
+    { id:'L1', kind:'lucky',   title:'한 번은 손으로 받아도 OK', desc:'컵을 한 번은 손으로 받아서 이어도 돼요.' },
+    { id:'L2', kind:'lucky',   title:'목표 1회 완화', desc:'성공 기준 횟수가 1번 줄어요.' },
+    { id:'L3', kind:'lucky',   title:'도전 기회 +2회', desc:'이 게임 도전 기회가 12회로 늘어나요.', cap:2 },
+    { id:'U1', kind:'unlucky', title:'반대 발로 1회 차기', desc:'이번 도전은 반대 발로 컵을 차야 해요.' },
+    { id:'U2', kind:'unlucky', title:'제자리에서만 차기', desc:'자리를 옮기지 않고 제자리에서만 차야 해요.' },
+    { id:'U3', kind:'unlucky', title:'도전 기회 −1회', desc:'이 게임 도전 기회가 9회로 줄어요.', cap:-1 }
+  ]
+};
+var CARD_BY = {};
+GAME_IDS.forEach(function(g){
+  (GAME_CARDS[g] || []).forEach(function(cd){ CARD_BY[g + '.' + cd.id] = cd; });
+});
 
 var SCHEDULE = [
   { from:0, to:10, cls:'tl-open', title:'오프닝 · 규칙 시범', desc:'스톱워치 10초 맞추기로 규칙 설명 · 조별 자리' },
@@ -1047,19 +1211,48 @@ function sSet(key, val){ try{ sessionStorage.setItem(UI + key, JSON.stringify(va
 
 function cellKey(t, g){ return PREFIX + 'cell.' + t + '.' + g; }
 function nameKey(t){ return PREFIX + 'team.' + t + '.name'; }
-function chanceKey(t){ return PREFIX + 'chance.' + t; }
+function chanceKey(t){ return PREFIX + 'chance.' + t; }              /* 예전 버전의 조 전체 +2회 추가 도전권(읽기·내보내기 호환용) */
+function chanceKeyOf(t, g){ return PREFIX + 'chance.' + t + '.' + g; } /* 새 찬스카드: 조 × 게임마다 1번 뽑음 = 카드 id */
 function bonusKey(t){ return PREFIX + 'bonus.' + t; }
 function ptsKey(i){ return PREFIX + 'pts.' + i; }
 
 /* =====================================================================
    상태 모델
-   cell = { st:'play'|'pending'|'won'|'busted', stage:1..3, used:0..12, cap:10|12, banked:null|number, pend:0|1..3 }
+   cell = { st:'play'|'pending'|'won'|'busted', stage:1..3, used:0..30, cap:1..30, banked:null|number, pend:0|1..3 }
      play    : 지금 stage 난이도에 도전 중 (성공/실패 모두 used+1)
      pending : pend 단계 성공! STOP(확정) / GO(다음 난이도) 대기
      won     : banked 점수 획득 확정 (pend = 성공한 단계)
      busted  : 도전 기회 소진 → 이 게임 0점 (banked = 0)
+     cap     : 기본 10회 — 찬스카드(+2 / −1)가 뽑히면 그 게임의 cap에 바로 반영
    ===================================================================== */
-function chanceUsed(t){ return lsGet(chanceKey(t), 0) ? 1 : 0; }
+function legacyChanceUsed(t){ return lsGet(chanceKey(t), 0) ? 1 : 0; }
+function cardDef(g, id){
+  return (typeof id === 'string' && CARD_BY[g + '.' + id]) ? CARD_BY[g + '.' + id] : null;
+}
+function cardIdOf(t, g){
+  var v = lsGet(chanceKeyOf(t, g), null);
+  return cardDef(g, v) ? v : null;
+}
+function cardOf(t, g){
+  var id = cardIdOf(t, g);
+  return id ? cardDef(g, id) : null;
+}
+function cardCapDelta(t, g){
+  var cd = cardOf(t, g);
+  return cd && cd.cap ? cd.cap : 0;
+}
+function clampCap(n){
+  n = Math.floor(Number(n) || 0);
+  return Math.max(1, Math.min(MAX_CAP, n));
+}
+/* 카드의 기회 증감을 현재 cap에 적용 — 최소 1회, 진행 중이면 최소 1회는 남게, 이미 쓴 횟수보다 작아지지 않게 */
+function applyCap(curCap, delta, used, st){
+  var cap = clampCap(clampCap(curCap || BASE_CAP) + (Number(delta) || 0));
+  var active = (st === 'play' || st === 'pending');
+  var floor = Math.floor(Number(used) || 0) + (active ? 1 : 0);
+  if(cap < floor) cap = clampCap(floor);
+  return clampCap(cap);
+}
 function nameOf(t){
   var v = lsGet(nameKey(t), null);
   if(typeof v === 'string' && v.trim()) return v.trim().slice(0, 10);
@@ -1077,17 +1270,18 @@ function ptsAll(){
   }
   return p;
 }
-function freshCell(t){
-  return { st:'play', stage:1, used:0, cap: chanceUsed(t) ? 12 : 10, banked:null, pend:0 };
+function freshCell(t, g){
+  return { st:'play', stage:1, used:0, cap:clampCap(BASE_CAP + cardCapDelta(t, g)), banked:null, pend:0 };
 }
 function getCell(t, g){
   var raw = lsGet(cellKey(t, g), null);
-  if(!raw || typeof raw !== 'object') return freshCell(t);
-  var c = { st:'play', stage:1, used:0, cap:10, banked:null, pend:0 };
+  if(!raw || typeof raw !== 'object') return freshCell(t, g);
+  var c = { st:'play', stage:1, used:0, cap:clampCap(BASE_CAP + cardCapDelta(t, g)), banked:null, pend:0 };
   c.st = (raw.st === 'play' || raw.st === 'pending' || raw.st === 'won' || raw.st === 'busted') ? raw.st : 'play';
   var st = Number(raw.stage); c.stage = (st >= 1 && st <= 3) ? Math.floor(st) : 1;
-  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(12, Math.floor(u)) : 0;
-  c.cap = (Number(raw.cap) === 12) ? 12 : 10;
+  var cp = Number(raw.cap);
+  if(isFinite(cp) && cp >= 1 && cp <= MAX_CAP) c.cap = Math.floor(cp);
+  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(MAX_CAP, Math.floor(u)) : 0;
   if(raw.banked === null || raw.banked === undefined){ c.banked = null; }
   else { var b = Number(raw.banked); c.banked = isFinite(b) ? b : null; }
   var pd = Number(raw.pend); c.pend = (pd >= 1 && pd <= 3) ? Math.floor(pd) : 0;
@@ -1215,6 +1409,8 @@ function sound(name){
   else if(name === 'bust'){ seq=[392,329.63,261.63,196,146.83]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.1,.2,'sawtooth',.11); }
   else if(name === 'jackpot'){ seq=[523.25,659.25,783.99,1046.5,1318.5,1568]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.075,.22,'triangle',.19); tone(ac,1046.5,t+.46,.7,'triangle',.18); tone(ac,1318.5,t+.46,.7,'triangle',.13); }
   else if(name === 'chance'){ tone(ac,880,t,.08,'sine',.17); tone(ac,1174.66,t+.07,.08,'sine',.17); tone(ac,1567.98,t+.14,.2,'sine',.18); }
+  else if(name === 'lucky'){ seq=[659.25,783.99,987.77,1318.5]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.085,.22,'triangle',.19); tone(ac,1567.98,t+.34,.5,'triangle',.15); }
+  else if(name === 'unlucky'){ seq=[440,392,349.23,293.66]; for(i=0;i<seq.length;i++) tone(ac,seq[i],t+i*.11,.24,'sawtooth',.09); }
   else if(name === 'bell'){ tone(ac,880,t,.5,'sine',.24); tone(ac,1760,t,.4,'sine',.07); setTimeout(function(){ var a2 = audioReady(); if(a2){ var t2 = a2.currentTime + 0.01; tone(a2,880,t2,.5,'sine',.24); tone(a2,1760,t2,.4,'sine',.07); } }, 460); }
   else if(name === 'undo'){ tone(ac,440,t,.09,'sine',.14); tone(ac,330,t+.08,.14,'sine',.14); }
   else if(name === 'click'){ tone(ac,660,t,.05,'sine',.1); }
@@ -1339,23 +1535,89 @@ function doGo(){
   renderAll();
   toast(nameOf(t) + ' GO! ' + (c.pend + 1) + 'GO에 도전해요');
 }
+function pickChanceCard(g){
+  var list = GAME_CARDS[g] || [], lucky = [], unlucky = [];
+  for(var i=0;i<list.length;i++){ if(list[i].kind === 'lucky') lucky.push(list[i]); else unlucky.push(list[i]); }
+  var pool = (Math.random() < 0.5) ? lucky : unlucky;
+  if(!pool.length) pool = lucky.concat(unlucky);
+  if(!pool.length) return null;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 function askChance(){
-  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
-  if(chanceUsed(t)){ toast(tname + '는 이미 추가 도전권을 사용했어요 (0/1)'); return; }
-  if(c.st === 'won' || c.st === 'busted'){ toast('끝난 게임에는 찬스를 쓸 수 없어요'); return; }
+  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t), P = gameOf(g);
+  if(cardIdOf(t, g)){ toast(tname + '는 ' + g + '. ' + P.name + ' 찬스카드를 이미 뽑았어요 (1/1)'); return; }
+  if(c.st === 'won' || c.st === 'busted'){ toast('끝난 게임에는 찬스카드를 뽑을 수 없어요'); return; }
   openModal({
-    title: tname + ' 추가 도전권 +2회',
-    body: '이 게임의 도전 기회가 ' + c.cap + '회에서 12회로 늘어납니다. 추가 도전권은 이벤트 전체에서 ' + tname + '가 딱 한 번만 쓸 수 있어요. 지금 사용할까요?',
-    ok: '+2회 사용',
-    onOk: function(){
-      var nc = { st:c.st, stage:c.stage, used:c.used, cap:12, banked:c.banked, pend:c.pend };
-      commit([{ key:chanceKey(t), val:1 }, { key:cellKey(t,g), val:nc }], tname + ' · ' + g + ' 찬스 +2회');
-      sound('chance');
-      renderAll();
-      toast(tname + ' 추가 도전권 사용! 도전 기회가 12회로 늘었어요');
-    }
+    title: '🎲 ' + tname + ' · ' + g + ' 찬스카드 뽑기',
+    body: '럭키 카드(어드밴티지)와 언럭키 카드(디스어드밴티지)가 50:50으로 나와요. ' + tname + '는 ' + g + '. ' + P.name + '에서 딱 1번만 뽑을 수 있고, 뽑은 카드는 이 게임에 계속 적용돼요. 지금 뽑을까요?',
+    ok: '카드 뽑기',
+    onOk: function(){ drawChance(); }
   });
 }
+function drawChance(){
+  var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
+  if(cardIdOf(t, g)){ toast(tname + '는 ' + g + ' 찬스카드를 이미 뽑았어요 (1/1)'); return; }
+  if(c.st === 'won' || c.st === 'busted'){ toast('끝난 게임에는 찬스카드를 뽑을 수 없어요'); return; }
+  var card = pickChanceCard(g);
+  if(!card) return;
+  var changes = [{ key:chanceKeyOf(t, g), val:card.id }];
+  if(card.cap){
+    /* 기회 수가 변하는 카드는 이 게임의 최대 도전 횟수(cap)에도 바로 반영 */
+    var nc = { st:c.st, stage:c.stage, used:c.used, cap:applyCap(c.cap, card.cap, c.used, c.st), banked:c.banked, pend:c.pend };
+    changes.push({ key:cellKey(t, g), val:nc });
+  }
+  commit(changes, tname + ' · ' + g + ' 찬스카드 ' + (card.kind === 'lucky' ? '럭키' : '언럭키') + ' (' + card.title + ')');
+  renderAll();
+  openCardReveal(t, g, card);
+}
+function openCardReveal(t, g, card){
+  var ov = document.getElementById('cardReveal');
+  if(!ov) return;
+  var rc = document.getElementById('rcard');
+  var front = document.getElementById('rcardFront');
+  var note = document.getElementById('revealNote');
+  var okBtn = document.getElementById('revealOk');
+  var kind = (card.kind === 'lucky') ? 'lucky' : 'unlucky';
+  revealKind = kind;
+  front.className = 'rcard-face rcard-front is-' + kind;
+  front.innerHTML = '<span class="rf-kick">' + (kind === 'lucky' ? 'LUCKY · 럭키 카드' : 'UNLUCKY · 언럭키 카드') + '</span>'
+    + '<strong class="rf-ttl" id="revealTitle">' + esc(card.title) + '</strong>'
+    + '<span class="rf-desc">' + esc(card.desc) + '</span>'
+    + '<span class="rf-meta">' + esc(nameOf(t)) + ' · ' + g + '. ' + esc(gameOf(g).name) + ' · 찬스카드 1/1</span>';
+  var c = getCell(t, g);
+  note.textContent = card.cap
+    ? (card.cap > 0 ? '이 게임 도전 기회가 ' + c.cap + '회로 늘었어요!' : '이 게임 도전 기회가 ' + c.cap + '회로 줄었어요!')
+    : ((kind === 'lucky' ? '럭키' : '언럭키') + ' 카드가 적용됐어요 — 진행 화면에 계속 보여요');
+  ov.hidden = false;
+  ov.classList.remove('is-revealed');
+  okBtn.disabled = true;
+  rc.classList.remove('is-open', 'is-revealed');
+  void rc.offsetWidth;
+  var reduced = false;
+  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  clearTimeout(revealTimer);
+  requestAnimationFrame(function(){ rc.classList.add('is-open'); });
+  revealTimer = setTimeout(function(){
+    rc.classList.add('is-revealed');
+    ov.classList.add('is-revealed');
+    okBtn.disabled = false;
+    sound(kind === 'lucky' ? 'lucky' : 'unlucky');
+    try{ okBtn.focus(); }catch(e){}
+  }, reduced ? 40 : 820);
+}
+function closeCardReveal(){
+  var ov = document.getElementById('cardReveal');
+  if(!ov || ov.hidden) return;
+  clearTimeout(revealTimer);
+  ov.hidden = true;
+  ov.classList.remove('is-revealed');
+  var rc = document.getElementById('rcard');
+  if(rc) rc.classList.remove('is-open', 'is-revealed');
+  if(revealKind === 'lucky') fireConfetti();
+  revealKind = '';
+}
+var revealTimer = 0;
+var revealKind = '';
 function askRetry(){
   var t = S.team, g = S.game, c = getCell(t, g), tname = nameOf(t);
   var desc = c.st === 'won' ? (c.banked + '점 기록') : c.st === 'busted' ? '0점 기록' : '진행 중 기록 (' + c.stage + 'GO · 도전 ' + c.used + '회)';
@@ -1388,11 +1650,15 @@ function askResetGame(){
   var g = S.game, P = gameOf(g);
   openModal({
     title: g + '. ' + P.name + ' 기록 초기화',
-    body: '4개 조의 ' + g + '. ' + P.name + ' 게임 기록을 모두 지울까요? 다른 게임 점수와 보너스는 그대로 남아요.',
+    body: '4개 조의 ' + g + '. ' + P.name + ' 게임 기록과 찬스카드 뽑기 내역을 모두 지울까요? 다른 게임 점수와 보너스는 그대로 남아요.',
     ok: '게임 기록 초기화',
     danger: true,
     onOk: function(){
-      var changes = TEAM_IDS.map(function(t){ return { key:cellKey(t, g), val:undefined }; });
+      var changes = [];
+      TEAM_IDS.forEach(function(t){
+        changes.push({ key:cellKey(t, g), val:undefined });
+        changes.push({ key:chanceKeyOf(t, g), val:undefined });
+      });
       commit(changes, g + '. ' + P.name + ' 전체 기록 지우기');
       renderAll();
       toast(g + '. ' + P.name + ' 기록을 4개 조 모두 초기화했어요');
@@ -1402,7 +1668,7 @@ function askResetGame(){
 function askResetAll(){
   openModal({
     title: '전체 초기화',
-    body: '모든 조의 점수·게임 기록·보너스·추가 도전권 사용 내역을 처음 상태로 되돌립니다. 바로 되돌리기로 한 번 복구할 수 있어요. 계속할까요?',
+    body: '모든 조의 점수·게임 기록·보너스·찬스카드 뽑기 내역을 처음 상태로 되돌립니다. 바로 되돌리기로 한 번 복구할 수 있어요. 계속할까요?',
     ok: '전체 초기화',
     danger: true,
     onOk: function(){
@@ -1410,7 +1676,10 @@ function askResetAll(){
       TEAM_IDS.forEach(function(t){
         changes.push({ key:chanceKey(t), val:undefined });
         changes.push({ key:bonusKey(t), val:undefined });
-        GAME_IDS.forEach(function(g){ changes.push({ key:cellKey(t,g), val:undefined }); });
+        GAME_IDS.forEach(function(g){
+          changes.push({ key:cellKey(t,g), val:undefined });
+          changes.push({ key:chanceKeyOf(t, g), val:undefined });
+        });
       });
       commit(changes, '전체 초기화');
       renderAll();
@@ -1454,14 +1723,16 @@ function shareDec(code){
   return { obj:obj };
 }
 function shareSnap(){
-  var data = { cells:{}, names:{}, chance:{}, bonus:{}, pts:{} };
+  var data = { cells:{}, names:{}, chance:{}, cards:{}, bonus:{}, pts:{} };
   TEAM_IDS.forEach(function(t){
     var n = lsGet(nameKey(t), null);
     if(typeof n === 'string' && n.trim()) data.names[t] = n.trim().slice(0, 10);
-    if(chanceUsed(t)) data.chance[t] = 1;
+    if(legacyChanceUsed(t)) data.chance[t] = 1;
     var b = bonusOf(t);
     if(b) data.bonus[t] = b;
     GAME_IDS.forEach(function(g){
+      var cid = cardIdOf(t, g);
+      if(cid) data.cards[t + '.' + g] = cid;
       var raw = lsGet(cellKey(t, g), null);
       if(raw && typeof raw === 'object') data.cells[t + '.' + g] = raw;
     });
@@ -1472,11 +1743,11 @@ function shareSnap(){
 }
 function shareNormCell(raw){
   if(!raw || typeof raw !== 'object') return null;
-  var c = { st:'play', stage:1, used:0, cap:10, banked:null, pend:0 };
+  var c = { st:'play', stage:1, used:0, cap:BASE_CAP, banked:null, pend:0 };
   c.st = (raw.st === 'play' || raw.st === 'pending' || raw.st === 'won' || raw.st === 'busted') ? raw.st : 'play';
   var st = Number(raw.stage); c.stage = (st >= 1 && st <= 3) ? Math.floor(st) : 1;
-  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(12, Math.floor(u)) : 0;
-  c.cap = (Number(raw.cap) === 12) ? 12 : 10;
+  var u = Number(raw.used); c.used = (isFinite(u) && u >= 0) ? Math.min(MAX_CAP, Math.floor(u)) : 0;
+  var cp = Number(raw.cap); c.cap = (isFinite(cp) && cp >= 1 && cp <= MAX_CAP) ? Math.floor(cp) : BASE_CAP;
   if(raw.banked === null || raw.banked === undefined){ c.banked = null; }
   else { var b = Number(raw.banked); c.banked = isFinite(b) ? Math.max(0, Math.min(999, Math.round(b))) : null; }
   var pd = Number(raw.pend); c.pend = (pd >= 1 && pd <= 3) ? Math.floor(pd) : 0;
@@ -1494,12 +1765,23 @@ function shareBuildChanges(obj, mode){
   var inCells = (d.cells && typeof d.cells === 'object') ? d.cells : {};
   var inNames = (d.names && typeof d.names === 'object') ? d.names : {};
   var inChance = (d.chance && typeof d.chance === 'object') ? d.chance : {};
+  var inCards = (d.cards && typeof d.cards === 'object') ? d.cards : {};
   var inBonus = (d.bonus && typeof d.bonus === 'object') ? d.bonus : {};
   var inPts = (d.pts && typeof d.pts === 'object') ? d.pts : {};
   var changes = [];
-  var n = { add:0, upd:0, keep:0, names:0, chance:0, bonus:0, pts:0 };
-  function put(key, val){ changes.push({ key:key, val:val }); }
+  var n = { add:0, upd:0, keep:0, names:0, chance:0, cards:0, bonus:0, pts:0 };
   var merge = (mode === 'merge');
+  function put(key, val){ changes.push({ key:key, val:val }); }
+  function setChange(key, val){ /* 같은 키가 이미 바뀐 목록에 있으면 그 값을 고쳐 쓴다(되돌리기 복구가 어긋나지 않게) */
+    for(var i=0;i<changes.length;i++){ if(changes[i].key === key){ changes[i].val = val; return; } }
+    changes.push({ key:key, val:val });
+  }
+  function cellAfter(t, g){ /* 지금까지 정한 변경까지 반영한 그 팀·게임의 칸 */
+    var key = cellKey(t, g);
+    for(var i=changes.length - 1;i>=0;i--){ if(changes[i].key === key) return changes[i].val ? shareNormCell(changes[i].val) : null; }
+    var raw = lsGet(key, null);
+    return (raw && typeof raw === 'object') ? shareNormCell(raw) : null;
+  }
 
   TEAM_IDS.forEach(function(t){
     var nm = inNames[t];
@@ -1510,8 +1792,9 @@ function shareBuildChanges(obj, mode){
     } else if(nm){ if(curName !== nm){ put(nameKey(t), nm); n.names++; } }
     else if(curName !== null && curName !== undefined){ put(nameKey(t), undefined); n.names++; }
 
+    /* 예전 버전의 조 전체 +2회 추가 도전권 — 있으면 그대로 옮겨 기록(새 찬스카드와 별개) */
     var ch = (Number(inChance[t]) === 1);
-    var curCh = chanceUsed(t);
+    var curCh = legacyChanceUsed(t);
     if(ch && !curCh){ put(chanceKey(t), 1); n.chance++; }
     else if(!merge && !ch && curCh){ put(chanceKey(t), undefined); n.chance++; }
 
@@ -1520,6 +1803,7 @@ function shareBuildChanges(obj, mode){
     if(merge){ if(bn && !curBn){ put(bonusKey(t), bn); n.bonus++; } }
     else if(bn !== curBn){ put(bonusKey(t), bn ? bn : undefined); n.bonus++; }
 
+    var tookIncard = {}; /* 이번에 상대 기록(상대 카드가 적용된 칸)을 받아들인 게임 */
     GAME_IDS.forEach(function(g){
       var inc = shareNormCell(inCells[t + '.' + g]);
       var curRaw = lsGet(cellKey(t, g), null);
@@ -1530,14 +1814,41 @@ function shareBuildChanges(obj, mode){
       }
       if(!hasCur){
         if(isFresh(inc)) return;
-        put(cellKey(t, g), inc); n.add++; return;
+        put(cellKey(t, g), inc); n.add++; tookIncard[g] = true; return;
       }
       var cur = shareNormCell(curRaw);
       if(merge){
-        if(shareRank(inc) > shareRank(cur)){ put(cellKey(t, g), inc); n.upd++; }
+        if(shareRank(inc) > shareRank(cur)){ put(cellKey(t, g), inc); n.upd++; tookIncard[g] = true; }
         else n.keep++;
       } else if(JSON.stringify(inc) !== JSON.stringify(cur)){
         put(cellKey(t, g), inc); n.upd++;
+      }
+    });
+
+    /* 찬스카드 — 뽑은 카드 상태도 그대로 주고받는다 */
+    GAME_IDS.forEach(function(g){
+      var icDef = cardDef(g, inCards[t + '.' + g]);
+      var ic = icDef ? icDef.id : '';
+      var cc = cardIdOf(t, g) || '';
+      if(merge){
+        if(ic && !cc){
+          put(chanceKeyOf(t, g), ic); n.cards++;
+          /* 이 기기 칸에 카드가 아직 없었다면 기회 증감을 이 기기 칸의 cap에도 반영 */
+          if(icDef.cap && !tookIncard[g]){
+            var cur = cellAfter(t, g);
+            if(cur){
+              var adjCap = applyCap(cur.cap, icDef.cap, cur.used, cur.st);
+              if(adjCap !== cur.cap){
+                setChange(cellKey(t, g), { st:cur.st, stage:cur.stage, used:cur.used, cap:adjCap, banked:cur.banked, pend:cur.pend });
+              }
+            }
+          }
+        } else if(ic && cc && ic !== cc && tookIncard[g]){
+          /* 양쪽이 각자 뽑아 카드가 다른데 상대 기록이 더 진행돼 채택됐다면 그 기록의 카드를 따른다 */
+          put(chanceKeyOf(t, g), ic); n.cards++;
+        }
+      } else if(ic !== cc){
+        put(chanceKeyOf(t, g), ic ? ic : undefined); n.cards++;
       }
     });
   });
@@ -1555,6 +1866,7 @@ function shareBuildChanges(obj, mode){
   if(n.keep) parts.push('이미 최신이라 그대로 ' + n.keep + '칸');
   if(n.names) parts.push('팀 이름 ' + n.names + '개');
   if(n.chance) parts.push('추가 도전권 ' + n.chance + '개');
+  if(n.cards) parts.push('찬스카드 ' + n.cards + '장');
   if(n.bonus) parts.push('보너스 ' + n.bonus + '개');
   if(n.pts) parts.push('점수 설정 ' + n.pts + '개');
   return { changes:changes, summary:parts.length ? parts.join(' · ') : '' };
@@ -1571,6 +1883,7 @@ function sharePreview(obj){
   var d = obj.data || {};
   var inCells = (d.cells && typeof d.cells === 'object') ? d.cells : {};
   var inNames = (d.names && typeof d.names === 'object') ? d.names : {};
+  var inCards = (d.cards && typeof d.cards === 'object') ? d.cards : {};
   var lines = [];
   TEAM_IDS.forEach(function(t){
     var nm = (typeof inNames[t] === 'string' && inNames[t].trim()) ? inNames[t].trim().slice(0, 10) : TEAM_DEFAULT[t];
@@ -1579,7 +1892,11 @@ function sharePreview(obj){
       var s = shareCellLine(inCells[t + '.' + g]);
       if(s) parts.push(g + ' ' + s);
     });
-    if(d.chance && Number(d.chance[t]) === 1) parts.push('찬스 사용');
+    GAME_IDS.forEach(function(g){
+      var cd = cardDef(g, inCards[t + '.' + g]);
+      if(cd) parts.push(g + ' 찬스 ' + (cd.kind === 'lucky' ? '럭키' : '언럭키') + '(' + cd.title + ')');
+    });
+    if(d.chance && Number(d.chance[t]) === 1) parts.push('추가 도전권(구버전)');
     if(d.bonus && isFinite(Number(d.bonus[t])) && Math.round(Number(d.bonus[t]))) parts.push('보너스 ' + Math.round(Number(d.bonus[t])) + '점');
     lines.push(nm + ': ' + (parts.length ? parts.join(' · ') : '기록 없음'));
   });
@@ -1800,12 +2117,14 @@ function renderChips(){
     var p = GAMES[i];
     var c = getCell(S.team, p.id);
     var active = (p.id === S.game);
+    var cd = cardOf(S.team, p.id);
+    var cardMark = cd ? '<span class="chip-card" aria-hidden="true">🎲</span>' : '';
     var st = '';
     if(c.st === 'won') st = '<span class="chip-st ok" aria-hidden="true">✓</span>';
     else if(c.st === 'busted') st = '<span class="chip-st bad" aria-hidden="true">✕</span>';
     else if(c.st === 'pending' || !isFresh(c)) st = '<span class="chip-st play" aria-hidden="true"></span>';
-    html += '<button type="button" class="chip' + (active ? ' is-active' : '') + (c.st === 'won' ? ' is-won' : '') + '" data-act="game" data-game="' + p.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + p.id + ' ' + esc(p.name) + '">'
-      + '<span class="chip-l">' + p.id + '</span><span class="chip-n">' + esc(p.short) + '</span>' + st + '</button>';
+    html += '<button type="button" class="chip' + (active ? ' is-active' : '') + (c.st === 'won' ? ' is-won' : '') + '" data-act="game" data-game="' + p.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + p.id + ' ' + esc(p.name) + (cd ? ' · 찬스카드 ' + (cd.kind === 'lucky' ? '럭키' : '언럭키') : '') + '">'
+      + '<span class="chip-l">' + p.id + '</span><span class="chip-n">' + esc(p.short) + '</span>' + cardMark + st + '</button>';
   }
   host.innerHTML = html;
   // 활성 칩을 가운데로
@@ -1822,6 +2141,7 @@ function renderStage(){
   var host = document.getElementById('stageCard');
   var t = S.team, g = S.game, P = gameOf(g);
   var c = getCell(t, g);
+  var card = cardOf(t, g);
   var PTS = ptsAll();
   var left = c.cap - c.used;
   var tname = nameOf(t);
@@ -1858,7 +2178,7 @@ function renderStage(){
     bSub = '도전 ' + c.cap + '회를 모두 써서 ' + c.stage + 'GO에서 멈췄어요 · 이 게임은 0점, 다른 게임 점수는 그대로!';
   }
 
-  /* 전구 10칸(+2) */
+  /* 전구 10칸(+ 찬스카드로 늘어난 칸) */
   var bulbs = '';
   for(var k=0;k<c.cap;k++){
     var lit = k >= c.used;
@@ -1866,24 +2186,37 @@ function renderStage(){
     bulbs += '<i class="bulb' + (lit ? ' is-lit' : '') + (extra ? ' is-extra' : '') + '"><span>' + (k + 1) + '</span></i>';
   }
 
-  /* 찬스 카드 */
-  var chUsed = chanceUsed(t) === 1;
+  /* 찬스카드 — 조 × 게임마다 딱 1번, 럭키/언럭키 50:50 */
   var chHtml;
-  if(chUsed){
-    chHtml = '<div class="chance is-used">'
-      + '<div class="chance-info"><span class="chance-badge is-used">찬스 카드 <b>0/1</b></span>'
-      + '<span class="chance-desc">' + esc(tname) + ' 추가 도전권 ' + (c.cap === 12 ? '이 게임에 +2회 적용됨' : '사용 완료') + '</span></div>'
+  if(card){
+    var kindWord = card.kind === 'lucky' ? 'LUCKY · 럭키 카드' : 'UNLUCKY · 언럭키 카드';
+    chHtml = '<div class="chance is-drawn is-' + card.kind + '">'
+      + '<div class="chance-info">'
+      +   '<span class="chance-kind">' + kindWord + '</span>'
+      +   '<span class="chance-title">' + esc(card.title) + '</span>'
+      +   '<span class="chance-desc">' + esc(card.desc) + '</span>'
+      + '</div>'
+      + '<span class="chance-lock">뽑음 <b>1/1</b></span>'
       + '</div>';
   } else if(c.st === 'won' || c.st === 'busted'){
-    chHtml = '<div class="chance">'
-      + '<div class="chance-info"><span class="chance-badge">찬스 카드 <b>1/1</b></span><span class="chance-desc">다음 게임에서 추가 도전권 +2회를 쓸 수 있어요</span></div>'
+    chHtml = '<div class="chance is-used">'
+      + '<div class="chance-info"><span class="chance-badge is-used">찬스카드 <b>0/1</b></span>'
+      + '<span class="chance-desc">끝난 게임이라 찬스카드를 뽑을 수 없어요</span></div>'
       + '</div>';
   } else {
     chHtml = '<div class="chance">'
-      + '<div class="chance-info"><span class="chance-badge">찬스 카드 <b>1/1</b></span><span class="chance-desc">추가 도전권 +2회 · 조당 딱 1번</span></div>'
-      + '<button type="button" class="chance-btn" data-act="chance">+2회 쓰기</button>'
+      + '<div class="chance-info"><span class="chance-badge">찬스카드 <b>1/1</b></span><span class="chance-desc">럭키/언럭키 50:50 · 딱 1번</span></div>'
+      + '<button type="button" class="chance-btn" data-act="chance">🎲 찬스카드 뽑기</button>'
       + '</div>';
   }
+
+  /* 배너에도 뽑은 카드를 계속 표시 */
+  var bCard = card
+    ? '<p class="b-card is-' + card.kind + '"><b>' + (card.kind === 'lucky' ? '럭키 카드' : '언럭키 카드') + '</b><span>' + esc(card.title) + '</span></p>'
+    : '';
+  var capFoot = '';
+  if(card && card.cap) capFoot = ' · 찬스카드 ' + (card.cap > 0 ? '+' + card.cap : '−' + Math.abs(card.cap)) + '회';
+  else if(c.cap !== BASE_CAP) capFoot = ' · 이전 추가 도전권 ' + (c.cap > BASE_CAP ? '+' + (c.cap - BASE_CAP) : '−' + (BASE_CAP - c.cap)) + '회';
 
   /* 행동 영역 */
   var actHtml;
@@ -1953,7 +2286,7 @@ function renderStage(){
     + '<div class="sc-grid">'
     +   '<div class="sc-a">'
     +     '<ol class="ladder" aria-label="난이도 단계: 1GO ' + PTS[1] + '점, 2GO ' + PTS[2] + '점, 3GO ' + PTS[3] + '점">' + lad + '</ol>'
-    +     '<div class="banner"><span class="b-tag">' + bTag + '</span><p class="b-text">' + esc(bText) + '</p><p class="b-sub">' + esc(bSub) + '</p></div>'
+    +     '<div class="banner"><span class="b-tag">' + bTag + '</span><p class="b-text">' + esc(bText) + '</p><p class="b-sub">' + esc(bSub) + '</p>' + bCard + '</div>'
     +     prepHtml
     +   '</div>'
     +   '<div class="sc-b">'
@@ -1961,7 +2294,7 @@ function renderStage(){
     +       '<div class="att-head"><span class="att-lbl">남은 도전 기회</span>'
     +         '<span class="att-left"><b class="att-num' + (left <= 2 ? ' is-low' : '') + '">' + left + '</b><span class="att-cap">/ ' + c.cap + '</span></span></div>'
     +       '<div class="bulbs" aria-hidden="true">' + bulbs + '</div>'
-    +       '<p class="att-foot">1GO·2GO·3GO가 함께 쓰는 도전 기회 ' + c.cap + '회' + (c.cap === 12 ? ' · 11~12번은 찬스 +2회' : '') + '</p>'
+    +       '<p class="att-foot">1GO·2GO·3GO가 함께 쓰는 도전 기회 ' + c.cap + '회' + capFoot + '</p>'
     +     '</div>'
     +     chHtml
     +     actHtml
@@ -2373,6 +2706,28 @@ function shakeStage(){
 }
 
 /* =====================================================================
+   찬스카드 안내 (진행표·순환 탭)
+   ===================================================================== */
+function buildChanceGuide(){
+  var host = document.getElementById('chanceGuideGrid');
+  if(!host) return;
+  var html = '';
+  for(var i=0;i<GAMES.length;i++){
+    var P = GAMES[i];
+    var list = GAME_CARDS[P.id] || [];
+    var lucky = [], unlucky = [];
+    for(var k=0;k<list.length;k++){ (list[k].kind === 'lucky' ? lucky : unlucky).push(list[k]); }
+    function titles(arr){ return arr.map(function(cd){ return esc(cd.title); }).join(' · '); }
+    html += '<div class="cg-card">'
+      + '<h3 class="cg-ttl"><b>' + P.id + '</b>' + esc(P.name) + '</h3>'
+      + '<div class="cg-row"><span class="cg-tag">럭키</span><span>' + titles(lucky) + '</span></div>'
+      + '<div class="cg-row"><span class="cg-tag is-unlucky">언럭키</span><span>' + titles(unlucky) + '</span></div>'
+      + '</div>';
+  }
+  host.innerHTML = html;
+}
+
+/* =====================================================================
    이벤트 연결 (문서 위임)
    ===================================================================== */
 document.addEventListener('click', function(ev){
@@ -2412,6 +2767,7 @@ document.addEventListener('click', function(ev){
   else if(act === 'modal-alt') confirmModalAlt();
   else if(act === 'modal-ok') confirmModal();
   else if(act === 'modal-cancel') closeModal();
+  else if(act === 'card-close') closeCardReveal();
 });
 
 document.addEventListener('input', function(ev){
@@ -2449,6 +2805,8 @@ document.addEventListener('change', function(ev){
 
 document.addEventListener('keydown', function(ev){
   if(ev.key === 'Escape'){
+    var rv = document.getElementById('cardReveal');
+    if(rv && !rv.hidden){ closeCardReveal(); return; }
     var m = document.getElementById('modal');
     if(m && !m.hidden) closeModal();
   }
@@ -2459,6 +2817,7 @@ document.addEventListener('keydown', function(ev){
    ===================================================================== */
 function init(){
   buildTimeline();
+  buildChanceGuide();
   initBoard();
   loadTimer();
   loadSw();
